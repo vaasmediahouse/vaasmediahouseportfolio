@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vasconcelos Films portfolio</title>
+<meta name="claude:search" content="A dark portfolio website for a Toronto film producer and cinematographer, in the style of a minimal reel site. Visitors swipe through carousels of film stills for documentaries, music videos, short films and branded content, open category pages from a round menu button, and read a short bio. Each still links to the video.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0c0c;--ink:#fff;--body:#dbd5c9;--line:rgb(255 255 255/.12);--logo:Archivo,"Arial Black",system-ui,sans-serif;--text:Jost,"Futura","Century Gothic",system-ui,sans-serif;--cw:clamp(300px,68vw,1000px);--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.75 var(--text);overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;line-height:1.05}
+/* titles: the VAAS logo face (heavy, slightly wide); everything else: thin geometric like MEDIA HOUSE */
+.ttl{font-family:var(--logo);font-weight:900;font-stretch:110%;text-transform:uppercase;letter-spacing:-.005em}
+
+.logo{display:block;width:var(--lw);margin:calc(59px - var(--lw)*.2975) 0 16px calc(32px - var(--lw)*.025)}
+:root{--lw:clamp(120px,14vw,170px)}
+.logo img{width:100%;height:auto}
+
+#menuBtn{position:fixed;top:30px;right:32px;z-index:30;width:58px;height:58px;border-radius:50%;border:0;background:#1a1a1a;color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .3s}
+#menuBtn:hover{background:#262626}
+#menuBtn[aria-expanded=true]{background:#555}
+#menuBtn svg{width:22px;height:22px}
+#menuBtn .x{display:none}
+#menuBtn[aria-expanded=true] .x{display:block}
+#menuBtn[aria-expanded=true] .bars{display:none}
+#menu{position:fixed;top:0;right:0;bottom:0;z-index:20;width:min(340px,100vw);display:flex;flex-direction:column;padding:118px 36px 30px;background:linear-gradient(160deg,#262626,#121212);box-shadow:-20px 0 60px rgb(0 0 0/.55);overflow-y:auto;visibility:hidden;transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.7,.2,1),visibility .4s}
+#menu.open{visibility:visible;transform:none}
+#menu a{display:block;font:800 21px/1.15 var(--logo);font-stretch:108%;text-transform:uppercase;padding:9px 0;color:#fff}
+#menu a:hover,#menu a[aria-current=page]{color:#bdbdbd}
+#menu .foot{margin:auto 0 0;padding-top:18px;border-top:1px solid var(--line);font:400 11px/1 var(--text);letter-spacing:.42em;color:#9a9a9a}
+#menu .foot span{display:block;margin-top:9px;font-size:10px;text-transform:uppercase;letter-spacing:.36em;color:#727272}
+
+.row{margin-top:0}
+.row h2{font-size:clamp(24px,6.4vw,44px);text-align:center;margin-bottom:clamp(20px,3vw,36px)}
+.rule{width:min(45%,620px);height:1px;background:var(--line);margin:clamp(36px,5vw,64px) auto}
+.car{position:relative}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:max(16px,calc(50% - var(--cw)/2))}
+.track::-webkit-scrollbar{display:none}
+@media(max-width:700px){:root{--cw:84vw}#menuBtn{right:20px}.logo{margin-left:calc(20px - var(--lw)*.025)}}
+.hero{position:relative;height:max(320px,calc(100svh - 75px - var(--lw)*.2745));background:#000}
+.slides{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;position:relative;scroll-snap-align:start;isolation:isolate}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.slide::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(20deg,rgb(0 0 0/.45) 0%,transparent 30%)}
+.slide .play{width:46px;height:46px;left:clamp(18px,3vw,40px);bottom:clamp(18px,3vw,40px)}
+.slide .play svg{width:13px;height:13px}
+.slide:hover .play{background:#fff;border-color:#fff}
+.slide:hover .play svg{fill:#000}
+.hero .nav{top:50%;width:52px;height:52px}
+.hero:hover .nav{opacity:1}
+.prev{left:16px}.next{right:16px}
+.track>a{flex:0 0 var(--cw);scroll-snap-align:center}
+.nav{position:absolute;top:calc(var(--cw)*9/32);translate:0 -50%;width:48px;height:48px;border-radius:50%;border:0;background:rgb(0 0 0/.55);color:#fff;cursor:pointer;display:grid;place-items:center;opacity:0;transition:opacity .3s;z-index:2}
+.nav svg{width:16px;height:16px}
+.car:hover .nav,.nav:focus-visible{opacity:1}
+.prev{left:16px}.next{right:16px}
+@media(hover:none){.nav{display:none}}
+
+.item{display:block;border-radius:6px}
+.card{display:block;position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#1a1a1a;isolation:isolate}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.item:hover .card img{transform:scale(1.035)}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(20deg,rgb(0 0 0/.5) 0%,transparent 30%)}
+.play{position:absolute;left:clamp(14px,2vw,22px);bottom:clamp(14px,2vw,22px);width:34px;height:34px;border-radius:50%;background:rgb(12 12 12/.45);border:1px solid rgb(255 255 255/.4);display:grid;place-items:center;transition:background .3s,border-color .3s}
+.play svg{width:10px;height:10px;margin-left:2px}
+.item:hover .play{background:#fff;border-color:#fff}
+.item:hover .play svg{fill:#000}
+.cap{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:16px 12px 0}
+.t{font:800 clamp(16px,1.55vw,20px)/1.25 var(--logo);font-stretch:106%;text-transform:uppercase}
+.l{font:400 11.5px/1.4 var(--text);text-transform:uppercase;letter-spacing:.28em;color:#bdbdbd}
+
+.about{max-width:686px;margin:0 auto;padding:clamp(32px,4.5vw,60px) 16px 0}
+.about img{width:min(100%,460px);aspect-ratio:1/1;object-fit:cover;object-position:50% 20%;margin:0 auto clamp(28px,4vw,44px);border-radius:6px}
+.about h1{font-size:clamp(24px,6.4vw,44px)}
+.about h1,.about h3{text-align:center}
+.about h3{font:300 13px/1.5 var(--text);text-transform:uppercase;letter-spacing:.32em;margin:16px 0 28px;color:#e6e6e6}
+.about p{color:var(--body);margin:0 0 1.3em}
+
+.page{max-width:900px;margin:0 auto;padding-inline:16px}
+.page h1{font-size:clamp(24px,6.4vw,44px);text-align:center;margin:clamp(32px,4.5vw,60px) 0 clamp(20px,3vw,36px)}
+.stack{display:grid;gap:clamp(24px,3.5vw,40px)}
+.stack .t{font-size:clamp(16px,1.6vw,20px);max-width:44em}
+
+footer{text-align:center;font-size:13px;line-height:1.8;letter-spacing:.04em;color:#e6e6e6;padding:clamp(48px,6vw,80px) 16px 40px}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card img,#menu{transition:none}}
+</style>
+</head>
+<body>
+<button id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+  <svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9h16M4 12.5h16M4 16h16"/></svg>
+  <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg>
+</button>
+<nav id="menu" aria-label="Main">
+  <a href="#home">Home</a>
+  <a href="#documentary">Documentary</a>
+  <a href="#short-film">Short Film</a>
+  <a href="#music-video">Music Video</a>
+  <a href="#content-creation">Content Creation</a>
+  <a href="#corporate">Corporate</a>
+  <a href="#about">About Me</a>
+  <p class="foot">VAAS MEDIA HOUSE<span>Toronto, Canada</span></p>
+</nav>
+
+<a class="logo" href="#home" aria-label="Vaas Media House, home"><img src="img/logo.png" alt="Vaas Media House"></a>
+
+<main id="home-view">
+  <section class="hero" aria-label="Featured work">
+    <div class="slides" id="slides" tabindex="0"></div>
+    <button class="nav prev" id="hPrev" type="button" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3L5 8l5 5"/></svg></button>
+    <button class="nav next" id="hNext" type="button" aria-label="Next"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3l5 5-5 5"/></svg></button>
+  </section>
+  <div class="rule"></div>
+  <section class="row"><h2 class="ttl">Documentary</h2><div class="car" data-set="doc" data-speed="6000"></div></section>
+  <div class="rule"></div>
+  <section class="row"><h2 class="ttl">Music Video</h2><div class="car" data-set="mv" data-speed="6000"></div></section>
+  <div class="rule"></div>
+  <section class="row"><h2 class="ttl">Short Film</h2><div class="car" data-set="sf" data-speed="6000"></div></section>
+  <div class="rule"></div>
+  <section class="row"><h2 class="ttl">Content Creation</h2><div class="car" data-set="cc" data-speed="6000"></div></section>
+</main>
+
+<main id="about-view" class="about" hidden>
+  <img src="img/portrait.jpg" alt="Emanuel Vasconcelos">
+  <h1 class="ttl">Emanuel Vasconcelos</h1>
+  <h3>Producer | Director | Cinematographer</h3>
+  <p>Emanuel Vasconcelos is a Toronto-based documentary producer and cinematographer. His work spans documentaries, short films, music videos, and branded content, with productions filmed across Canada, the United States, and Brazil. His projects have earned recognition at prestigious international film festivals worldwide. From Lisbon and London to New York, Los Angeles, Toronto, Vancouver, and Mumbai, his YouTube productions have collectively surpassed 280 million views.</p>
+  <p>Originally from São Paulo, Brazil, Emanuel studied Cinematography and Executive Production at the Academia Internacional de Cinema (AIC). After moving to Canada, he further developed his storytelling skills through advanced film and television programs at Centennial College and Humber College, focusing on producing, writing, and complex narrative development.</p>
+  <p>Blending technical precision with a strong emotional sensibility, Emanuel brings a thoughtful, hands-on approach to every project, collaborating with creative partners to tell impactful stories for global audiences.</p>
+  <p>In 2026, Emanuel is developing several documentary projects: "Rez Dogs" (focused on Indigenous communities), "Drey: Pushing Through" (immigrant stories), "Let's Go To PIFF" -- A group of people with developmental disabilities who create their own short films, resulting in a big-screen festival.</p>
+</main>
+
+<main id="page-view" class="page" hidden>
+  <h1 id="pageTitle" class="ttl">Documentary</h1>
+  <div class="stack" id="stack"></div>
+</main>
+
+<footer>
+  © 2026 Vaas Media House. All Rights Reserved.<br>
+  <a href="mailto:info@vaasmediahouse.com">info@vaasmediahouse.com</a><br>
+  Toronto, ON, Canada
+</footer>
+
+<script>
+{
+const yt=id=>"https://www.youtube.com/watch?v="+id;
+// Home carousels: [video id, title, label, image]
+const H={
+ doc:[["xnXq29-VOew","Let's Go To PIFF","Feature Documentary"],["2CG9n_tHdYk","Love Without Words","Developmental Disability"],["uNB10uX2Tx8","Breaking Barriers Underground","Vale","5Kt7WwtU4Co"],["qNSVhgAlz0A","Lipedema: A Life in Secret","Amato Institute","UZhJGeLQTEk"],["xvr5YrFQ4o8","Lipedema Treatment","Amato Institute"]],
+ mv:[["9wFtnli4Z4w","Pedro Paulo & Alex - Acústico","Desbotequei (Ai Bebê) (Live)"],["4U92NlPIRDk","Izzumi, YuKarlling & Janine Dsiedzic","My Dreams"],["m-cox5PEdn0","The Old Skull Guz","Lyre (Official Video)"],["K5-mvhDL2wc","Gabriel Nieri","Solteirizar (Clipe Oficial)"],["MK11F_uPTHE","The Old Skull Guz","Mutt Dog (Official Video)"],["XSdH7bYNo5c","YuKarlling","My Next Mistake (Oficial Music Video)"],["Pbw0yEt6oGg","Banda Matriz","O Sonho É Bem Maior"]],
+ sf:[["LBJ4SHIGtR0","The Green Room","Short Film"],["PYC8Ckqxm0s","Dosa","Short Film"],["vUGSWHPxo-8","The Plan","Short Film"],["jUx8JzUsCz8","Can You Hear It?","Short Film"],["ypk6nEwafDY","An Urban Legend","Short Film"]],
+ cc:[["395cXNSJiY0","Haimat Motorsports","2026 Season"],["vC5fehce8IY","Carrera","Paint My Ride - Toronto"],["4CtMTSCmWSk","WeBurger","2026 Collection","weburger"],["uY4tGNk69M4","Catherine Gregório","Real Estate"]]
+};
+// Category pages: [video id, title]
+const P={
+ "documentary":["Documentary",[["xnXq29-VOew","Let's Go To PIFF - Official Trailer"],["2CG9n_tHdYk","Love Without Words: A Portrait of Autism"],["5Kt7WwtU4Co","Breaking Barriers Underground: Theresa Nyabeze on 21 Years of Diversity and Inclusion at Vale"],["UZhJGeLQTEk","Lipedema: A Life in Secret (English Subs)"],["mX20kKH757U","The Old Skull Guz - #2 Dirty Old Symphony"],["xvr5YrFQ4o8","O tratamento do Lipedema [depoimento]"]]],
+ "short-film":["Short Film",[["LBJ4SHIGtR0","THE GREEN ROOM | AWARD WINNING SHORT FILM | Drama, Comedy | 2026."],["PYC8Ckqxm0s","DOSA | Award Winning Short Film | Comedy - Thriller | Ft. Gauri Prasad"],["vUGSWHPxo-8","The Plan"],["jUx8JzUsCz8","Can You Hear It?"],["ypk6nEwafDY","An Urban Legend"]]],
+ "music-video":["Music Video",[["4U92NlPIRDk","Izzumi, YuKarlling & Janine Dsiedzic - My Dreams (Oficial Music Video)"],["m-cox5PEdn0","The Old Skull Guz - Lyre (Official Video)"],["9wFtnli4Z4w","Pedro Paulo & Alex - Desbotequei (Ai Bebê) (Acústico / Ao Vivo)"],["K5-mvhDL2wc","Gabriel Nieri - Solteirizar (Clipe Oficial)"],["MK11F_uPTHE","The Old Skull Guz - Mutt Dog (Official Video)"],["XSdH7bYNo5c","YuKarlling - My Next Mistake (Oficial Music Video)"],["Pbw0yEt6oGg","Matriz - O Sonho é Bem Maior (Official Video)"]]],
+ "content-creation":["Content Creation",[["395cXNSJiY0","Haimat Motorsports - October, 2026"],["14qHBhMUcQ8","Cartini Racing - October, 2026"],["4CtMTSCmWSk","WeBurger - 2026 Collection"],["vC5fehce8IY","Carrera’s Paint My Ride - Toronto"],["R-02rvEY-eo","Juliana Pazetti"]]],
+ "corporate":["Corporate",[["20_81JUe5Pc","Clínica Unyca"],["8RVO17_zvyM","Fit Stadium"],["uY4tGNk69M4","Catherine Gregorio - Real Estate Toronto"],["1NAIKfnmgcI","Quem Somos: Instituto Amato"]]]
+};
+// Hide black letterbox bars that are part of the video frame itself: id -> [scale, origin %]
+const Z={"Pbw0yEt6oGg":[1.437,50]};
+// Videos that use their own photo instead of a frame from the video
+const IMG={"4CtMTSCmWSk":"weburger"};
+const zs=id=>Z[id]?` style="scale:${Z[id][0]};transform-origin:50% ${Z[id][1]}%"`:"";
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const play='<span class="play"><svg viewBox="0 0 10 12" fill="#fff"><path d="M0 0l10 6-10 6z"/></svg></span>';
+const card=(id,t,l,img,lazy,clone)=>(img=img||IMG[id]||id,`<a class="item" href="${yt(id)}" target="_blank" rel="noopener"${clone?' aria-hidden="true" tabindex="-1"':""}><span class="card"><img src="img/${img}.jpg" alt=""${zs(img)}${lazy?' loading="lazy"':''}>${play}</span><span class="cap"><span class="t">${esc(t)}</span>${l?`<span class="l">${esc(l)}</span>`:""}</span></a>`);
+const arrow=d=>`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="${d}"/></svg>`;
+
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const loop=(tr,n)=>{
+  const setW=()=>tr.children[n].offsetLeft-tr.children[0].offsetLeft;
+  const norm=()=>{const W=setW();if(!W)return;if(tr.scrollLeft<W*.5)tr.scrollLeft+=W;else if(tr.scrollLeft>=W*1.5)tr.scrollLeft-=W;};
+  let t;tr.addEventListener("scroll",()=>{clearTimeout(t);t=setTimeout(norm,150)},{passive:true});
+  tr.addEventListener("scrollend",norm);
+  return norm;
+};
+const cars=[...document.querySelectorAll(".car")];
+cars.forEach((c,ci)=>{
+  const set=H[c.dataset.set],n=set.length,cards=k=>set.map(([id,t,l,img])=>card(id,t,l,img,ci>0||k!==1,k!==1)).join("");
+  c.innerHTML=`<div class="track" tabindex="0" aria-label="${c.closest("section").querySelector("h2")?.textContent||"Featured"} carousel">${cards(0)}${cards(1)}${cards(2)}</div><button class="nav prev" type="button" aria-label="Previous">${arrow("M10 3L5 8l5 5")}</button><button class="nav next" type="button" aria-label="Next">${arrow("M6 3l5 5-5 5")}</button>`;
+  const tr=c.querySelector(".track");c.loopN=n;
+  const norm=loop(tr,n);
+  const step=dir=>norm()??tr.scrollBy({left:dir*(tr.firstElementChild.offsetWidth+16),behavior:reduce?"auto":"smooth"});
+  c.querySelector(".prev").addEventListener("click",()=>step(-1));
+  c.querySelector(".next").addEventListener("click",()=>step(1));
+  tr.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();step(1)}if(e.key==="ArrowLeft"){e.preventDefault();step(-1)}});
+  let hold=false;
+  for(const ev of["pointerenter","focusin","touchstart"])c.addEventListener(ev,()=>hold=true,{passive:true});
+  for(const ev of["pointerleave","focusout"])c.addEventListener(ev,()=>hold=false);
+  c.addEventListener("touchend",()=>setTimeout(()=>hold=false,4000),{passive:true});
+  if(!reduce)setInterval(()=>{if(!hold&&!document.hidden&&!homeView.hidden)step(1)},+c.dataset.speed);
+});
+// Full-page featured carousel: [video id, image, alt]
+const HERO=[["xnXq29-VOew","xnXq29-VOew","Let's Go To PIFF"],["m-cox5PEdn0","m-cox5PEdn0","The Old Skull Guz"],["4U92NlPIRDk","4U92NlPIRDk","My Dreams"],["395cXNSJiY0","395cXNSJiY0","Haimat Motorsports"],["4CtMTSCmWSk","weburger","We Burger"],["vC5fehce8IY","vC5fehce8IY","Carrera"]];
+const sl=document.getElementById("slides");
+const slides=k=>HERO.map(([id,img,alt],i)=>`<a class="slide" href="${yt(id)}" target="_blank" rel="noopener" aria-label="${esc(alt)}"${k!==1?' aria-hidden="true" tabindex="-1"':''}><img src="img/${img}.jpg" alt=""${zs(img)}${k!==1||i?' loading="lazy"':''}>${play}</a>`).join("");
+sl.innerHTML=slides(0)+slides(1)+slides(2);
+const hNorm=loop(sl,HERO.length);
+const raw=()=>Math.round(sl.scrollLeft/sl.clientWidth);
+const to=k=>sl.scrollTo({left:k*sl.clientWidth,behavior:reduce?"auto":"smooth"});
+const nudge=d=>{hNorm();to(raw()+d)};
+document.getElementById("hPrev").addEventListener("click",()=>nudge(-1));
+document.getElementById("hNext").addEventListener("click",()=>nudge(1));
+sl.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();nudge(1)}if(e.key==="ArrowLeft"){e.preventDefault();nudge(-1)}});
+let hHold=false;const hero=sl.parentElement;
+for(const ev of["pointerenter","focusin","touchstart"])hero.addEventListener(ev,()=>hHold=true,{passive:true});
+for(const ev of["pointerleave","focusout"])hero.addEventListener(ev,()=>hHold=false);
+hero.addEventListener("touchend",()=>setTimeout(()=>hHold=false,5000),{passive:true});
+if(!reduce)setInterval(()=>{if(!hHold&&!document.hidden&&!homeView.hidden)nudge(1)},5000);
+// start in the middle copy: the hero on its first slide, each row on its second card so cards fill both sides
+const home=()=>{sl.scrollLeft=HERO.length*sl.clientWidth;cars.forEach(c=>{const tr=c.querySelector(".track"),k=tr.children[c.loopN+1];if(k)tr.scrollLeft=k.offsetLeft-(tr.clientWidth-k.offsetWidth)/2})};
+requestAnimationFrame(home);
+
+const homeView=document.getElementById("home-view"),pageView=document.getElementById("page-view"),aboutView=document.getElementById("about-view");
+const btn=document.getElementById("menuBtn"),menu=document.getElementById("menu");
+const setMenu=o=>{btn.setAttribute("aria-expanded",o);menu.classList.toggle("open",o)};
+btn.addEventListener("click",()=>setMenu(btn.getAttribute("aria-expanded")!=="true"));
+addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
+document.addEventListener("click",e=>{if(!menu.contains(e.target)&&!btn.contains(e.target))setMenu(false)});
+
+function route(){
+  const h=location.hash.slice(1),p=P[h],ab=h==="about",wasHidden=homeView.hidden;
+  homeView.hidden=!!p||ab;pageView.hidden=!p;aboutView.hidden=!ab;
+  if(p){document.getElementById("pageTitle").textContent=p[0];document.getElementById("stack").innerHTML=p[1].map(([id,t])=>card(id,t,"",null,true)).join("");}
+  menu.querySelectorAll("a").forEach(x=>{if(x.getAttribute("href")===(p||ab?"#"+h:"#home"))x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")});
+  setMenu(false);
+  if(h==="home"||p||ab)scrollTo({top:0,behavior:"instant"});
+  if(wasHidden&&!homeView.hidden)requestAnimationFrame(home);
+}
+addEventListener("hashchange",route);
+route();
+
+addEventListener("claude:export",e=>e.detail.setRows("#stack",Object.values(P).flatMap(([cat,list])=>list.map(([id,t])=>({Category:cat,Title:t,Link:yt(id)})))));
+}
+</script>
+</body>
+</html>
