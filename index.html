@@ -177,6 +177,8 @@ const H={
  sf:[["LBJ4SHIGtR0","The Green Room","Short Film"],["PYC8Ckqxm0s","Dosa","Short Film"],["vUGSWHPxo-8","The Plan","Short Film"],["jUx8JzUsCz8","Can You Hear It?","Short Film"],["ypk6nEwafDY","An Urban Legend","Short Film"]],
  cc:[["395cXNSJiY0","Haimat Motorsports","2026 Season"],["vC5fehce8IY","Carrera","Paint My Ride - Toronto"],["4CtMTSCmWSk","WeBurger","2026 Collection","weburger"],["uY4tGNk69M4","Catherine Gregório","Real Estate"]]
 };
+// Same title and subtitle as on the home page, matched by video or image id
+const HOME={};Object.values(H).flat().forEach(([id,t,l,img])=>{HOME[id]=[t,l];if(img&&img!=="weburger")HOME[img]=[t,l]});
 // Category pages: [video id, title]
 const P={
  "documentary":["Documentary",[["xnXq29-VOew","Let's Go To PIFF"],["2CG9n_tHdYk","Love Without Words: A Portrait of Autism"],["5Kt7WwtU4Co","Breaking Barriers Underground"],["UZhJGeLQTEk","Lipedema: A Life In Secret"],["mX20kKH757U","The Old Skull Guz: Sex & Sadness"],["xvr5YrFQ4o8","Lipedema Treatment"]]],
@@ -251,7 +253,7 @@ document.addEventListener("click",e=>{if(!menu.contains(e.target)&&!btn.contains
 function route(){
   const h=location.hash.slice(1),p=P[h],ab=h==="about",wasHidden=homeView.hidden;
   homeView.hidden=!!p||ab;pageView.hidden=!p;aboutView.hidden=!ab;
-  if(p){document.getElementById("pageTitle").textContent=p[0];document.getElementById("stack").innerHTML=p[1].map(([id,t])=>card(id,t,"",null,true)).join("");}
+  if(p){document.getElementById("pageTitle").textContent=p[0];document.getElementById("stack").innerHTML=p[1].map(([id,t])=>{const m=HOME[id];return m?card(id,m[0],m[1],null,true):card(id,t,"",null,true)}).join("");}
   menu.querySelectorAll("a").forEach(x=>{if(x.getAttribute("href")===(p||ab?"#"+h:"#home"))x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")});
   setMenu(false);
   if(h==="home"||p||ab)scrollTo({top:0,behavior:"instant"});
