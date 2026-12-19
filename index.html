@@ -44,10 +44,10 @@ h1,h2,h3{margin:0;line-height:1.05}
 .track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:max(16px,calc(50% - var(--cw)/2))}
 .track::-webkit-scrollbar{display:none}
 @media(max-width:700px){:root{--cw:84vw}#menuBtn{right:20px}.logo{margin-left:calc(20px - var(--lw)*.025)}}
-.hero{position:relative;height:max(320px,85svh);background:#000}
-.slides{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.hero{position:relative;height:max(200px,min(calc(85vw*9/16),calc(100svh - 75px - var(--lw)*.2745)))}
+.slides{display:flex;gap:16px;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:7.5vw}
 .slides::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%;position:relative;scroll-snap-align:start;isolation:isolate}
+.slide{flex:0 0 85vw;position:relative;scroll-snap-align:center;isolation:isolate;border-radius:6px;overflow:hidden;background:#1a1a1a}
 .slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .slide::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(20deg,rgb(0 0 0/.45) 0%,transparent 30%)}
 .slide .play{width:46px;height:46px;left:clamp(18px,3vw,40px);bottom:clamp(18px,3vw,40px)}
@@ -216,8 +216,9 @@ const sl=document.getElementById("slides");
 const slides=k=>HERO.map(([id,img,alt],i)=>`<a class="slide" href="${yt(id)}" target="_blank" rel="noopener" aria-label="${esc(alt)}"${k!==1?' aria-hidden="true" tabindex="-1"':''}><img src="img/${img}.jpg" alt=""${zs(img)}${k!==1||i?' loading="lazy"':''}>${play}</a>`).join("");
 sl.innerHTML=slides(0)+slides(1)+slides(2);
 const hNorm=loop(sl,HERO.length);
-const raw=()=>Math.round(sl.scrollLeft/sl.clientWidth);
-const to=k=>sl.scrollTo({left:k*sl.clientWidth,behavior:reduce?"auto":"smooth"});
+const sw=()=>sl.children[1].offsetLeft-sl.children[0].offsetLeft;
+const raw=()=>Math.round(sl.scrollLeft/sw());
+const to=k=>sl.scrollTo({left:k*sw(),behavior:reduce?"auto":"smooth"});
 const nudge=d=>{hNorm();to(raw()+d)};
 document.getElementById("hPrev").addEventListener("click",()=>nudge(-1));
 document.getElementById("hNext").addEventListener("click",()=>nudge(1));
@@ -228,7 +229,7 @@ for(const ev of["pointerleave","focusout"])hero.addEventListener(ev,()=>hHold=fa
 hero.addEventListener("touchend",()=>setTimeout(()=>hHold=false,5000),{passive:true});
 if(!reduce)setInterval(()=>{if(!hHold&&pl.hidden&&!document.hidden&&!homeView.hidden)nudge(1)},5000);
 // start in the middle copy: the hero on its first slide, each row on its second card so cards fill both sides
-const home=()=>{sl.scrollLeft=HERO.length*sl.clientWidth;cars.forEach(c=>{const tr=c.querySelector(".track"),k=tr.children[c.loopN+1];if(k)tr.scrollLeft=k.offsetLeft-(tr.clientWidth-k.offsetWidth)/2})};
+const home=()=>{sl.scrollLeft=HERO.length*sw();cars.forEach(c=>{const tr=c.querySelector(".track"),k=tr.children[c.loopN+1];if(k)tr.scrollLeft=k.offsetLeft-(tr.clientWidth-k.offsetWidth)/2})};
 requestAnimationFrame(home);
 
 const homeView=document.getElementById("home-view"),pageView=document.getElementById("page-view"),aboutView=document.getElementById("about-view");
