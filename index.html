@@ -11,7 +11,7 @@
 <meta name="claude:search" content="A dark portfolio website for a Toronto film producer and cinematographer, in the style of a minimal reel site. Visitors swipe through carousels of film stills for documentaries, music videos, short films and branded content, open category pages from a round menu button, and read a short bio. Each still links to the video.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..900&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0c0c0c;--ink:#fff;--body:#dbd5c9;--line:rgb(255 255 255/.12);--logo:Archivo,"Arial Black",system-ui,sans-serif;--text:Jost,"Futura","Century Gothic",system-ui,sans-serif;--cw:clamp(300px,68vw,1000px);--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 *{box-sizing:border-box;min-width:0}
@@ -81,12 +81,14 @@ h1,h2,h3{margin:0;line-height:1.05}
 .t{font:800 clamp(16px,1.55vw,20px)/1.25 var(--logo);font-stretch:106%;text-transform:uppercase}
 .l{font:400 11.5px/1.4 var(--text);text-transform:uppercase;letter-spacing:.28em;color:#bdbdbd}
 
-.about{max-width:686px;margin:0 auto;padding:clamp(32px,4.5vw,60px) 16px 0}
-.about img{width:min(100%,460px);aspect-ratio:1/1;object-fit:cover;object-position:50% 20%;margin:0 auto clamp(28px,4vw,44px);border-radius:6px}
+.about{max-width:1160px;margin:0 auto;padding:clamp(32px,4.5vw,60px) clamp(16px,4vw,48px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,420px);gap:clamp(32px,5vw,72px);align-items:start}
+.about .bio{grid-column:1;grid-row:1}
+.about img{grid-column:2;grid-row:1;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 25%;border-radius:6px;position:sticky;top:110px}
+@media (max-width:760px){.about{grid-template-columns:1fr}.about img{grid-row:1;grid-column:1;position:static;max-width:420px;margin:0 auto}.about .bio{grid-row:2}}
 .about h1{font-size:clamp(24px,6.4vw,44px)}
-.about h1,.about h3{text-align:center}
-.about h3{font:300 13px/1.5 var(--text);text-transform:uppercase;letter-spacing:.32em;margin:16px 0 28px;color:#e6e6e6}
-.about p{color:var(--body);margin:0 0 1.3em}
+.about h1{margin-top:0}
+.about h3{font:300 13px/1.5 var(--text);text-transform:uppercase;letter-spacing:.32em;margin:16px 0 32px;color:#e6e6e6}
+.about p{font:400 16.5px/1.8 var(--logo);font-stretch:100%;letter-spacing:.005em;color:var(--body);margin:0 0 1.3em}
 
 .page{max-width:900px;margin:0 auto;padding-inline:16px}
 .page h1{font-size:clamp(24px,6.4vw,44px);text-align:center;margin:clamp(32px,4.5vw,60px) 0 clamp(20px,3vw,36px)}
@@ -143,12 +145,14 @@ footer{text-align:center;font:400 10.5px/2 var(--text);text-transform:uppercase;
 
 <main id="about-view" class="about" hidden>
   <img src="img/portrait.jpg" alt="Emanuel Vasconcelos">
+  <div class="bio">
   <h1 class="ttl">Emanuel Vasconcelos</h1>
   <h3>Producer | Director | Cinematographer</h3>
   <p>Emanuel Vasconcelos is a Toronto-based documentary producer and cinematographer. His work spans documentaries, short films, music videos, and branded content, with productions filmed across Canada, the United States, and Brazil. His projects have earned recognition at prestigious international film festivals worldwide. From Lisbon and London to New York, Los Angeles, Toronto, Vancouver, and Mumbai, his YouTube productions have collectively surpassed 280 million views.</p>
   <p>Originally from São Paulo, Brazil, Emanuel studied Cinematography and Executive Production at the Academia Internacional de Cinema (AIC). After moving to Canada, he further developed his storytelling skills through advanced film and television programs at Centennial College and Humber College, focusing on producing, writing, and complex narrative development.</p>
   <p>Blending technical precision with a strong emotional sensibility, Emanuel brings a thoughtful, hands-on approach to every project, collaborating with creative partners to tell impactful stories for global audiences.</p>
   <p>In 2026, Emanuel is developing several documentary projects: "Rez Dogs" (focused on Indigenous communities), "Drey: Pushing Through" (immigrant stories), "Let's Go To PIFF" -- A group of people with developmental disabilities who create their own short films, resulting in a big-screen festival.</p>
+</div>
 </main>
 
 <main id="page-view" class="page" hidden>
