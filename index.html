@@ -381,13 +381,16 @@ if(new URLSearchParams(location.search).has("sent")){cst.textContent=SENT;histor
 cf.addEventListener("submit",async e=>{
   e.preventDefault();if(cf._honey.value)return;
   const btn=cf.querySelector("button"),d=Object.fromEntries(new FormData(cf));btn.disabled=true;cst.textContent="Sending…";
-  let r;
-  try{r=await fetch("https://formsubmit.co/ajax/info@vaasmediahouse.com",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)})}
-  catch{btn.disabled=false;cf.submit();return}
-  const j=await r.json().catch(()=>({}));
+  const FAIL="Sorry, your message couldn't be sent. Please try again in a moment, or write to info@vaasmediahouse.com.";
+  // give up on the quick send after 15 seconds so the page never stays on "Sending…"
+  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),15000);
+  let r,j;
+  try{r=await fetch("https://formsubmit.co/ajax/info@vaasmediahouse.com",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d),signal:ac.signal});j=await r.json().catch(()=>({}))}
+  catch{clearTimeout(t);btn.disabled=false;cf.submit();setTimeout(()=>{if(cst.textContent==="Sending…")cst.textContent=FAIL},10000);return}
+  clearTimeout(t);
   if(r.ok&&String(j.success)==="true"){cf.reset();cst.textContent=SENT}
   else if(/activat/i.test(j.message||""))cst.textContent="Almost there: open the FormSubmit email sent to info@vaasmediahouse.com, click Activate, then send again.";
-  else{console.warn("FormSubmit:",j.message||r.status);cst.textContent="Sorry, your message couldn't be sent. Please try again in a moment."}
+  else{console.warn("FormSubmit:",j.message||r.status);cst.textContent=FAIL}
   btn.disabled=false;
 });
 
