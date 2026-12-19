@@ -216,6 +216,7 @@ footer>a:hover{color:#fff}
   <form id="contactForm" class="cform" action="https://formsubmit.co/info@vaasmediahouse.com" method="POST">
     <input type="hidden" name="_subject" value="New message from vaasmediahouse.com">
     <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_next" value="https://vaasmediahouse.com/?sent=1#contact">
     <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
     <label>Name<input name="name" type="text" autocomplete="name" required></label>
     <label>Email<input name="email" type="email" autocomplete="email" required></label>
@@ -373,21 +374,21 @@ addEventListener("keydown",e=>{if(e.key==="Escape")closePlayer()});
 // Mouse wheel / trackpad: up-down movement over a carousel scrolls the page, not the carousel
 document.querySelectorAll(".track,.slides").forEach(el=>el.addEventListener("wheel",e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&!e.ctrlKey){e.preventDefault();scrollBy({top:e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1),behavior:"instant"})}},{passive:false}));
 
-// Contact form: send without leaving the page; if that fails, open the visitor's email app with the message filled in
-const cf=document.getElementById("contactForm"),cst=document.getElementById("cstatus");
+// Contact form: sends straight to info@vaasmediahouse.com through FormSubmit without leaving the page.
+// If the quick send is blocked, the form is posted the classic way and FormSubmit brings the visitor back here.
+const cf=document.getElementById("contactForm"),cst=document.getElementById("cstatus"),SENT="Thank you! Your message was sent.";
+if(new URLSearchParams(location.search).has("sent")){cst.textContent=SENT;history.replaceState(null,"",location.pathname+"#contact");route()}
 cf.addEventListener("submit",async e=>{
   e.preventDefault();if(cf._honey.value)return;
   const btn=cf.querySelector("button"),d=Object.fromEntries(new FormData(cf));btn.disabled=true;cst.textContent="Sending…";
-  try{
-    const r=await fetch("https://formsubmit.co/ajax/info@vaasmediahouse.com",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});
-    const j=await r.json().catch(()=>({}));
-    if(!r.ok||String(j.success)!=="true")throw 0;
-    cf.reset();cst.textContent="Thank you! Your message was sent.";
-  }catch{
-    const body=`${d.message}\n\n${d.name}\n${d.email}${d.phone?"\n"+d.phone:""}`;
-    location.href=`mailto:info@vaasmediahouse.com?subject=${encodeURIComponent("Message from "+d.name)}&body=${encodeURIComponent(body)}`;
-    cst.textContent="Your email app should open with your message. If it doesn't, write to info@vaasmediahouse.com.";
-  }finally{btn.disabled=false}
+  let r;
+  try{r=await fetch("https://formsubmit.co/ajax/info@vaasmediahouse.com",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)})}
+  catch{btn.disabled=false;cf.submit();return}
+  const j=await r.json().catch(()=>({}));
+  if(r.ok&&String(j.success)==="true"){cf.reset();cst.textContent=SENT}
+  else if(/activat/i.test(j.message||""))cst.textContent="Almost there: open the FormSubmit email sent to info@vaasmediahouse.com, click Activate, then send again.";
+  else{console.warn("FormSubmit:",j.message||r.status);cst.textContent="Sorry, your message couldn't be sent. Please try again in a moment."}
+  btn.disabled=false;
 });
 
 addEventListener("claude:export",e=>e.detail.setRows("#stack",Object.values(P).flatMap(([cat,list])=>list.map(([id,t])=>({Category:cat,Title:t,Link:yt(id)})))));
