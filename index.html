@@ -366,7 +366,7 @@ route();
 // Play videos on the page in a pop-up player instead of opening YouTube
 const pl=document.getElementById("player"),plFrame=pl.querySelector(".frame");let plLast=null;
 const vidOf=a=>{try{return new URL(a.href).searchParams.get("v")}catch{return null}};
-const openPlayer=(id,from)=>{plLast=from;plFrame.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;pl.hidden=false;requestAnimationFrame(()=>pl.classList.add("open"));document.body.style.overflow="hidden";document.getElementById("playerClose").focus()};
+const openPlayer=(id,from)=>{plLast=from;plFrame.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="Video" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;pl.hidden=false;requestAnimationFrame(()=>pl.classList.add("open"));document.body.style.overflow="hidden";document.getElementById("playerClose").focus()};
 const closePlayer=()=>{if(pl.hidden)return;pl.classList.remove("open");plFrame.innerHTML="";document.body.style.overflow="";setTimeout(()=>{pl.hidden=true},300);plLast?.focus({preventScroll:true})};
 document.addEventListener("click",e=>{const a=e.target.closest("a.item,a.slide");if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;const id=vidOf(a);if(!id)return;e.preventDefault();openPlayer(id,a)});
 document.getElementById("playerClose").addEventListener("click",closePlayer);
