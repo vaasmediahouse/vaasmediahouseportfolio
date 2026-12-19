@@ -44,10 +44,10 @@ h1,h2,h3{margin:0;line-height:1.05}
 .track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:max(16px,calc(50% - var(--cw)/2))}
 .track::-webkit-scrollbar{display:none}
 @media(max-width:700px){:root{--cw:84vw}#menuBtn{right:20px}.logo{margin-left:calc(20px - var(--lw)*.025)}}
-.hero{position:relative;height:max(200px,min(calc(85vw*9/16),calc(100svh - 75px - var(--lw)*.2745)))}
-.slides{display:flex;gap:16px;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:7.5vw}
+.hero{position:relative;height:max(200px,min(calc(80vw*9/16),calc(100svh - 75px - var(--lw)*.2745)))}
+.slides{display:flex;gap:16px;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:10vw}
 .slides::-webkit-scrollbar{display:none}
-.slide{flex:0 0 85vw;position:relative;scroll-snap-align:center;isolation:isolate;border-radius:6px;overflow:hidden;background:#1a1a1a}
+.slide{flex:0 0 80vw;position:relative;scroll-snap-align:center;isolation:isolate;border-radius:6px;overflow:hidden;background:#1a1a1a}
 .slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .slide::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(20deg,rgb(0 0 0/.45) 0%,transparent 30%)}
 .slide .play{width:46px;height:46px;left:clamp(18px,3vw,40px);bottom:clamp(18px,3vw,40px)}
