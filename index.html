@@ -97,7 +97,8 @@ h1,h2,h3{margin:0;line-height:1.05}
 .prev{left:16px}.next{right:16px}
 @media(hover:none){.nav{display:none}}
 
-.item{display:block;border-radius:6px}
+.item{display:block;border-radius:6px;cursor:pointer}
+.slide{cursor:pointer}
 .card{display:block;position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#1a1a1a;isolation:isolate}
 .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .item:hover .card img{transform:scale(1.035)}
@@ -295,7 +296,7 @@ const IMG={"4CtMTSCmWSk":"weburger"};
 const zs=id=>Z[id]?` style="scale:${Z[id][0]};transform-origin:50% ${Z[id][1]}%"`:"";
 const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const play='<span class="play"><svg viewBox="0 0 10 12" fill="#fff"><path d="M0 0l10 6-10 6z"/></svg></span>';
-const card=(id,t,l,img,lazy,clone)=>(img=img||IMG[id]||id,`<a class="item" href="${yt(id)}" target="_blank" rel="noopener"${clone?' aria-hidden="true" tabindex="-1"':""}><span class="card"><img src="img/${img}.jpg" alt="${esc(t)}${l?" – "+esc(l):""}"${zs(img)}${lazy?' loading="lazy"':''}>${play}</span><span class="cap"><span class="t">${esc(t)}</span>${l?`<span class="l">${esc(l)}</span>`:""}</span></a>`);
+const card=(id,t,l,img,lazy,clone)=>(img=img||IMG[id]||id,`<a class="item" data-v="${id}" role="button"${clone?' aria-hidden="true" tabindex="-1"':' tabindex="0"'}><span class="card"><img src="img/${img}.jpg" alt="${esc(t)}${l?" – "+esc(l):""}"${zs(img)}${lazy?' loading="lazy"':''}>${play}</span><span class="cap"><span class="t">${esc(t)}</span>${l?`<span class="l">${esc(l)}</span>`:""}</span></a>`);
 const arrow=d=>`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="${d}"/></svg>`;
 
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -325,7 +326,7 @@ cars.forEach((c,ci)=>{
 // Full-page featured carousel: [video id, image, alt]
 const HERO=[["xnXq29-VOew","xnXq29-VOew","Let's Go To PIFF"],["m-cox5PEdn0","m-cox5PEdn0","The Old Skull Guz"],["4U92NlPIRDk","4U92NlPIRDk","My Dreams"],["395cXNSJiY0","395cXNSJiY0","Haimat Motorsports"],["4CtMTSCmWSk","weburger","We Burger"],["vC5fehce8IY","vC5fehce8IY","Carrera"]];
 const sl=document.getElementById("slides");
-const slides=k=>HERO.map(([id,img,alt],i)=>`<a class="slide" href="${yt(id)}" target="_blank" rel="noopener" aria-label="${esc(alt)}"${k!==1?' aria-hidden="true" tabindex="-1"':''}><img src="img/${img}.jpg" alt="${esc(alt)}"${zs(img)}${k!==1||i?' loading="lazy"':''}>${play}</a>`).join("");
+const slides=k=>HERO.map(([id,img,alt],i)=>`<a class="slide" data-v="${id}" role="button" aria-label="${esc(alt)}"${k!==1?' aria-hidden="true" tabindex="-1"':' tabindex="0"'}><img src="img/${img}.jpg" alt="${esc(alt)}"${zs(img)}${k!==1||i?' loading="lazy"':''}>${play}</a>`).join("");
 sl.innerHTML=slides(0)+slides(1)+slides(2);
 const hNorm=loop(sl,HERO.length);
 const sw=()=>sl.children[1].offsetLeft-sl.children[0].offsetLeft;
@@ -368,10 +369,12 @@ route();
 
 // Play videos on the page in a pop-up player instead of opening YouTube
 const pl=document.getElementById("player"),plFrame=pl.querySelector(".frame");let plLast=null;
-const vidOf=a=>{try{return new URL(a.href).searchParams.get("v")}catch{return null}};
+// videos only ever play here, never in a YouTube tab: cards and slides carry the video id, not a link
+const vidOf=a=>a.dataset.v||null;
 const openPlayer=(id,from)=>{plLast=from;plFrame.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="Video" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;pl.hidden=false;requestAnimationFrame(()=>pl.classList.add("open"));document.body.style.overflow="hidden";document.getElementById("playerClose").focus()};
 const closePlayer=()=>{if(pl.hidden)return;pl.classList.remove("open");plFrame.innerHTML="";document.body.style.overflow="";setTimeout(()=>{pl.hidden=true},300);plLast?.focus({preventScroll:true})};
-document.addEventListener("click",e=>{const a=e.target.closest("a.item,a.slide");if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;const id=vidOf(a);if(!id)return;e.preventDefault();openPlayer(id,a)});
+document.addEventListener("click",e=>{const a=e.target.closest("a.item,a.slide");if(!a||e.button)return;const id=vidOf(a);if(!id)return;e.preventDefault();openPlayer(id,a)});
+document.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const a=e.target.closest?.("a.item,a.slide");if(!a)return;e.preventDefault();openPlayer(vidOf(a),a)});
 document.getElementById("playerClose").addEventListener("click",closePlayer);
 pl.addEventListener("click",e=>{if(e.target===pl)closePlayer()});
 addEventListener("keydown",e=>{if(e.key==="Escape")closePlayer()});
