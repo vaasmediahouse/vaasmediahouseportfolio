@@ -368,13 +368,13 @@ addEventListener("hashchange",route);
 route();
 
 // Play videos on the page in a pop-up player instead of opening YouTube
-const pl=document.getElementById("player"),plFrame=pl.querySelector(".frame");let plLast=null;
+const pl=document.getElementById("player"),plFrame=pl.querySelector(".frame");let plLast=null,plKey=false;
 // videos only ever play here, never in a YouTube tab: cards and slides carry the video id, not a link
 const vidOf=a=>a.dataset.v||null;
-const openPlayer=(id,from)=>{plLast=from;plFrame.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="Video" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;pl.hidden=false;requestAnimationFrame(()=>pl.classList.add("open"));document.body.style.overflow="hidden";document.getElementById("playerClose").focus()};
-const closePlayer=()=>{if(pl.hidden)return;pl.classList.remove("open");plFrame.innerHTML="";document.body.style.overflow="";setTimeout(()=>{pl.hidden=true},300);plLast?.focus({preventScroll:true})};
+const openPlayer=(id,from,key)=>{plLast=from;plKey=!!key;plFrame.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="Video" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;pl.hidden=false;requestAnimationFrame(()=>pl.classList.add("open"));document.body.style.overflow="hidden";document.getElementById("playerClose").focus()};
+const closePlayer=()=>{if(pl.hidden)return;pl.classList.remove("open");plFrame.innerHTML="";document.body.style.overflow="";setTimeout(()=>{pl.hidden=true},300);if(plKey)plLast?.focus({preventScroll:true});else document.activeElement?.blur?.()};
 document.addEventListener("click",e=>{const a=e.target.closest("a.item,a.slide");if(!a||e.button)return;const id=vidOf(a);if(!id)return;e.preventDefault();openPlayer(id,a)});
-document.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const a=e.target.closest?.("a.item,a.slide");if(!a)return;e.preventDefault();openPlayer(vidOf(a),a)});
+document.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const a=e.target.closest?.("a.item,a.slide");if(!a)return;e.preventDefault();openPlayer(vidOf(a),a,true)});
 document.getElementById("playerClose").addEventListener("click",closePlayer);
 pl.addEventListener("click",e=>{if(e.target===pl)closePlayer()});
 addEventListener("keydown",e=>{if(e.key==="Escape")closePlayer()});
