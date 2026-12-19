@@ -84,6 +84,9 @@ h1,h2,h3{margin:0;line-height:1.05}
 .slide .play svg{width:13px;height:13px}
 .slide:hover .play{background:#fff;border-color:#fff}
 .slide:hover .play svg{fill:#000}
+/* home: hovering a featured slide plays its video silently in place */
+.slide .pv{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:-1;opacity:0;transition:opacity .6s;pointer-events:none;background:#000}
+.slide .pv.on{opacity:1}
 .hero .nav{top:50%;width:52px;height:52px}
 .hero:hover .nav{opacity:1}
 .prev{left:16px}.next{right:16px}
@@ -393,6 +396,28 @@ cf.addEventListener("submit",async e=>{
   else{console.warn("Web3Forms:",j.message||r.status);cst.textContent=FAIL}
   btn.disabled=false;
 });
+
+// Home: with a mouse or trackpad, hovering a featured slide plays its video without sound in place of the still
+if(!reduce&&matchMedia("(hover:hover) and (pointer:fine)").matches){
+  let pv=null,pvT;
+  const stopPv=()=>{clearTimeout(pvT);if(pv){pv.remove();pv=null}};
+  sl.addEventListener("pointerover",e=>{
+    const a=e.target.closest(".slide");if(!a||(e.relatedTarget&&a.contains(e.relatedTarget)))return;
+    stopPv();const id=vidOf(a);if(!id)return;
+    pvT=setTimeout(()=>{
+      const f=document.createElement("iframe");f.className="pv";f.tabIndex=-1;f.setAttribute("aria-hidden","true");f.title="";f.allow="autoplay; encrypted-media";f.referrerPolicy="strict-origin-when-cross-origin";
+      f.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&cc_load_policy=0&modestbranding=1&playsinline=1&rel=0&loop=1&playlist=${id}&enablejsapi=1`;
+      // YouTube turns captions on for muted videos: switch them off a few times while the player starts
+      const noCC=()=>{for(const m of["captions","cc"])f.contentWindow?.postMessage(JSON.stringify({event:"command",func:"unloadModule",args:[m]}),"*")};
+      f.addEventListener("load",()=>{f.contentWindow?.postMessage(JSON.stringify({event:"listening",id:"pv"}),"*");let n=0;const iv=setInterval(()=>{noCC();if(++n>12||!f.isConnected)clearInterval(iv)},400);setTimeout(()=>f.classList.add("on"),900)},{once:true});
+      a.appendChild(f);pv=f;
+    },350);
+  });
+  sl.addEventListener("pointerout",e=>{const a=e.target.closest(".slide");if(a&&!(e.relatedTarget&&a.contains(e.relatedTarget)))stopPv()});
+  sl.addEventListener("click",stopPv);
+  let sx=sl.scrollLeft;sl.addEventListener("scroll",()=>{if(Math.abs(sl.scrollLeft-sx)>40){sx=sl.scrollLeft;stopPv()}},{passive:true});
+  addEventListener("hashchange",stopPv);
+}
 
 addEventListener("claude:export",e=>e.detail.setRows("#stack",Object.values(P).flatMap(([cat,list])=>list.map(([id,t])=>({Category:cat,Title:t,Link:yt(id)})))));
 }
