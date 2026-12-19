@@ -33,19 +33,19 @@
 <meta name="claude:search" content="A dark portfolio website for a Toronto film producer and cinematographer, in the style of a minimal reel site. Visitors swipe through carousels of film stills for documentaries, music videos, short films and branded content, open category pages from a round menu button, and read a short bio. Each still links to the video.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..900&family=Jost:wght@300;400;500&family=Inter:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@800&family=Jost:wght@300;400;500&family=Inter:wght@400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0c0c0c;--ink:#fff;--body:#dbd5c9;--line:rgb(255 255 255/.12);--logo:Archivo,"Arial Black",system-ui,sans-serif;--text:Jost,"Futura","Century Gothic",system-ui,sans-serif;--cw:clamp(300px,68vw,1000px);--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+:root{color-scheme:dark;--bg:#0c0c0c;--ink:#fff;--body:#dbd5c9;--line:rgb(255 255 255/.12);--logo:Poppins,"Arial Black",system-ui,sans-serif;--text:Jost,"Futura","Century Gothic",system-ui,sans-serif;--cw:clamp(300px,68vw,1000px);--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.75 var(--text);overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 h1,h2,h3{margin:0;line-height:1.05}
-/* titles: the VAAS logo face (heavy, slightly wide); everything else: thin geometric like MEDIA HOUSE */
-.ttl{font-family:var(--logo);font-weight:900;font-stretch:110%;text-transform:uppercase;letter-spacing:-.005em}
+/* bold titles: Poppins ExtraBold; everything else: thin geometric like MEDIA HOUSE */
+.ttl{font-family:var(--logo);font-weight:800;text-transform:uppercase;letter-spacing:-.005em}
 
-.logo{display:block;width:var(--lw);margin:calc(59px - var(--lw)*.2975) 0 16px calc(32px - var(--lw)*.025)}
+.logo{display:block;width:var(--lw);margin:calc(59px - var(--lw)*.2975) auto 16px}
 :root{--lw:clamp(120px,14vw,170px)}
 .logo img{width:100%;height:auto}
 
@@ -58,7 +58,7 @@ h1,h2,h3{margin:0;line-height:1.05}
 #menuBtn[aria-expanded=true] .bars{display:none}
 #menu{position:fixed;top:0;right:0;bottom:0;z-index:20;width:min(340px,100vw);display:flex;flex-direction:column;padding:118px 36px 30px;background:linear-gradient(160deg,#262626,#121212);box-shadow:-20px 0 60px rgb(0 0 0/.55);overflow-y:auto;visibility:hidden;transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.7,.2,1),visibility .4s}
 #menu.open{visibility:visible;transform:none}
-#menu a{display:block;font:800 21px/1.15 var(--logo);font-stretch:108%;text-transform:uppercase;padding:9px 0;color:#fff}
+#menu a{display:block;font:800 21px/1.15 var(--logo);text-transform:uppercase;padding:9px 0;color:#fff}
 #menu a:hover,#menu a[aria-current=page]{color:#bdbdbd}
 #menu .sep{margin:24px 0 4px;padding-top:34px;border-top:1px solid var(--line);font:400 11px/1 var(--text);text-transform:uppercase;letter-spacing:.42em;color:#9a9a9a}
 #menu .foot{margin:auto 0 0;padding-top:18px;border-top:1px solid var(--line);font:400 11px/1 var(--text);letter-spacing:.42em;color:#9a9a9a}
@@ -70,11 +70,14 @@ h1,h2,h3{margin:0;line-height:1.05}
 .car{position:relative}
 .track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:max(16px,calc(50% - var(--cw)/2))}
 .track::-webkit-scrollbar{display:none}
-@media(max-width:700px){:root{--cw:84vw}#menuBtn{right:20px}.logo{margin-left:calc(20px - var(--lw)*.025)}}
-.hero{position:relative;height:max(200px,min(calc(80vw*9/16),calc(100svh - 75px - var(--lw)*.2745)))}
-.slides{display:flex;gap:16px;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:10vw}
+@media(max-width:700px){:root{--cw:84vw}#menuBtn{right:20px}.hero{--scap:84vw}}
+
+/* home page is one screen: logo on top, the carousel fills the rest (16px gap at the bottom, like the gap between slides) */
+.hero{--hh:max(220px,calc(100svh - 75px - var(--lw)*.2745 - 16px));--sw:min(calc(var(--hh)*16/9),var(--scap,90vw));position:relative;height:var(--hh)}
+.slides{display:flex;align-items:center;gap:16px;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:calc((100% - var(--sw))/2)}
 .slides::-webkit-scrollbar{display:none}
-.slide{flex:0 0 80vw;position:relative;scroll-snap-align:center;isolation:isolate;border-radius:6px;overflow:hidden;background:#1a1a1a}
+/* slides are always 16:9: as tall as the screen allows, at most 90% of its width so the next ones peek in */
+.slide{flex:0 0 var(--sw);height:calc(var(--sw)*9/16);position:relative;scroll-snap-align:center;isolation:isolate;border-radius:6px;overflow:hidden;background:#1a1a1a}
 .slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .slide::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(20deg,rgb(0 0 0/.45) 0%,transparent 30%)}
 .slide .play{width:46px;height:46px;left:clamp(18px,3vw,40px);bottom:clamp(18px,3vw,40px)}
@@ -101,7 +104,7 @@ h1,h2,h3{margin:0;line-height:1.05}
 .item:hover .play{background:#fff;border-color:#fff}
 .item:hover .play svg{fill:#000}
 .cap{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:16px 12px 0}
-.t{font:800 clamp(16px,1.55vw,20px)/1.25 var(--logo);font-stretch:106%;text-transform:uppercase}
+.t{font:800 clamp(16px,1.55vw,20px)/1.25 var(--logo);text-transform:uppercase}
 .l{font:400 11.5px/1.4 var(--text);text-transform:uppercase;letter-spacing:.28em;color:#bdbdbd}
 
 .about{max-width:1160px;margin:0 auto;padding:clamp(32px,4.5vw,60px) clamp(16px,4vw,48px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,420px);gap:clamp(32px,5vw,72px);align-items:start}
@@ -117,11 +120,24 @@ h1,h2,h3{margin:0;line-height:1.05}
 .page h1{font-size:clamp(24px,6.4vw,44px);text-align:center;margin:clamp(32px,4.5vw,60px) 0 clamp(20px,3vw,36px)}
 .stack{display:grid;gap:clamp(24px,3.5vw,40px)}
 .stack .t{font-size:clamp(16px,1.6vw,20px);max-width:44em}
+/* Work pages: category bar under the logo, videos two to a row */
+.subnav{display:none}
+.page.work{max-width:none;padding-inline:0}
+.page.work .subnav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 30px;margin:4px 0 clamp(28px,3.5vw,44px);padding-inline:20px}
+.page.work .card,.page.work .item{border-radius:0}
+.subnav a{font:800 15px/1.3 var(--logo);text-transform:uppercase;color:#8a8a8a;padding:4px 0;transition:color .3s}
+.subnav a:hover{color:#fff}
+.subnav a[aria-current=page]{color:#fff}
+.page.work h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+@media(min-width:761px){.page.work .stack{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:0;row-gap:clamp(32px,3.5vw,48px)}}
+@media(max-width:700px){.page.work .subnav{gap:6px 22px}.subnav a{font-size:13.5px}}
 
 footer{text-align:center;font:400 10.5px/1.65 var(--text);text-transform:uppercase;letter-spacing:.1em;color:#bdbdbd;padding:clamp(48px,6vw,80px) 16px 40px}
 .social{display:flex;justify-content:center;gap:12px;margin-bottom:18px}
 .social a{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;color:#bdbdbd;transition:color .3s}
 .social a:hover{color:#fff}
+footer>a{transition:color .3s}
+footer>a:hover{color:#fff}
 .social svg{width:21px;height:21px}
 :focus-visible{outline:2px solid #fff;outline-offset:3px}
 [hidden]{display:none!important}
@@ -133,6 +149,32 @@ footer{text-align:center;font:400 10.5px/1.65 var(--text);text-transform:upperca
 #player iframe{width:100%;height:100%;border:0;display:block}
 #playerClose{position:fixed;top:30px;right:32px;width:58px;height:58px;border-radius:50%;border:0;background:#1a1a1a;color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .3s}
 #playerClose:hover{background:#333}
+/* phones: the carousel runs edge to edge and the Work categories sit under it, the two centred in the screen */
+.home-work{display:none}
+@media(max-width:700px){
+#home-view{min-height:calc(100svh - 75px - var(--lw)*.2745);display:flex;flex-direction:column;justify-content:center;gap:clamp(32px,7svh,56px);padding-bottom:24px}
+.hero{height:auto;--sw:100vw}
+.slides{gap:0;padding-inline:0}
+.slide{border-radius:0}
+.home-work{display:flex;flex-direction:column;align-items:center;gap:16px}
+.home-work a{font:800 19px/1.2 var(--logo);text-transform:uppercase;color:#fff}
+.home-work a:active{color:#bdbdbd}
+}
+/* contact form */
+.contact{max-width:640px;padding-inline:20px}
+.cform{display:grid;gap:20px}
+.cform label{display:grid;gap:8px;font:400 11px/1.4 var(--text);text-transform:uppercase;letter-spacing:.28em;color:#bdbdbd}
+.cform input,.cform textarea{width:100%;background:#151515;border:1px solid var(--line);border-radius:6px;color:#fff;font:400 16px/1.5 var(--text);letter-spacing:0;text-transform:none;padding:13px 16px;transition:border-color .3s}
+.cform textarea{resize:vertical;min-height:150px}
+.cform input:focus,.cform textarea:focus{outline:none;border-color:#fff}
+.cform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.cform button{justify-self:center;margin-top:8px;font:800 14px/1 var(--logo);text-transform:uppercase;letter-spacing:.04em;padding:16px 44px;border:0;border-radius:999px;background:#fff;color:#0c0c0c;cursor:pointer;transition:background .3s}
+.cform button:hover{background:#d6d6d6}
+.cform button:disabled{opacity:.6;cursor:default}
+.cstatus{margin:0;text-align:center;font:400 15px/1.5 var(--text);color:#dbd5c9;min-height:1.5em}
+/* phones: About Me fully centred; Work bar two per line */
+@media(max-width:760px){.about .bio,.about h1,.about h3,.about p{text-align:center}}
+@media(max-width:700px){.page.work .subnav{display:grid;grid-template-columns:auto auto;justify-content:center;justify-items:center;gap:6px 26px}}
 </style>
 </head>
 <body>
@@ -143,12 +185,9 @@ footer{text-align:center;font:400 10.5px/1.65 var(--text);text-transform:upperca
 </button>
 <nav id="menu" aria-label="Main">
   <a href="#home">Home</a>
-  <a href="#documentary">Documentary</a>
-  <a href="#music-video">Music Video</a>
-  <a href="#short-film">Short Film</a>
-  <a href="#content-creation">Content Creation</a>
-  <a href="#corporate">Corporate</a>
+  <a href="#work">Work</a>
   <a href="#about">About Me</a>
+  <a href="#contact">Contact</a>
   <p class="sep">Projects</p>
   <a href="https://letsgotopiff.com" target="_blank" rel="noopener">Let's Go To PIFF</a>
   <a href="#drey-pushing-through">Drey: Pushing Through</a>
@@ -164,14 +203,27 @@ footer{text-align:center;font:400 10.5px/1.65 var(--text);text-transform:upperca
     <button class="nav prev" id="hPrev" type="button" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3L5 8l5 5"/></svg></button>
     <button class="nav next" id="hNext" type="button" aria-label="Next"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3l5 5-5 5"/></svg></button>
   </section>
-  <div class="rule"></div>
-  <section class="row"><h2 class="ttl">Documentary</h2><div class="car" data-set="doc" data-speed="6000"></div></section>
-  <div class="rule"></div>
-  <section class="row"><h2 class="ttl">Music Video</h2><div class="car" data-set="mv" data-speed="6000"></div></section>
-  <div class="rule"></div>
-  <section class="row"><h2 class="ttl">Short Film</h2><div class="car" data-set="sf" data-speed="6000"></div></section>
-  <div class="rule"></div>
-  <section class="row"><h2 class="ttl">Content Creation</h2><div class="car" data-set="cc" data-speed="6000"></div></section>
+  <nav class="home-work" aria-label="Work">
+    <a href="#documentary">Documentary</a>
+    <a href="#music-video">Music Video</a>
+    <a href="#short-film">Short Film</a>
+    <a href="#content-creation">Content Creation</a>
+  </nav>
+</main>
+
+<main id="contact-view" class="page contact" hidden>
+  <h1 class="ttl">Send me a message</h1>
+  <form id="contactForm" class="cform" action="https://formsubmit.co/info@vaasmediahouse.com" method="POST">
+    <input type="hidden" name="_subject" value="New message from vaasmediahouse.com">
+    <input type="hidden" name="_template" value="table">
+    <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+    <label>Name<input name="name" type="text" autocomplete="name" required></label>
+    <label>Email<input name="email" type="email" autocomplete="email" required></label>
+    <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+    <label>Message<textarea name="message" rows="6" required></textarea></label>
+    <button type="submit">Send</button>
+    <p class="cstatus" id="cstatus" role="status" aria-live="polite"></p>
+  </form>
 </main>
 
 <main id="about-view" class="about" hidden>
@@ -187,6 +239,12 @@ footer{text-align:center;font:400 10.5px/1.65 var(--text);text-transform:upperca
 </main>
 
 <main id="page-view" class="page" hidden>
+  <nav class="subnav" id="subnav" aria-label="Work">
+    <a href="#documentary">Documentary</a>
+    <a href="#music-video">Music Video</a>
+    <a href="#short-film">Short Film</a>
+    <a href="#content-creation">Content Creation</a>
+  </nav>
   <h1 id="pageTitle" class="ttl">Documentary</h1>
   <div class="stack" id="stack"></div>
 </main>
@@ -199,7 +257,7 @@ footer{text-align:center;font:400 10.5px/1.65 var(--text);text-transform:upperca
   </nav>
   © 2026 Vaas Media House. All Rights Reserved.<br>
   <a href="mailto:info@vaasmediahouse.com">info@vaasmediahouse.com</a><br>
-  <a href="tel:+14379736923">+1 437 973 6923</a><br>
+  <a href="https://wa.me/14379736923" target="_blank" rel="noopener" aria-label="WhatsApp +1 437 973 6923">+1 437 973 6923</a><br>
   Toronto, ON, Canada
 </footer>
 
@@ -210,7 +268,7 @@ const yt=id=>"https://www.youtube.com/watch?v="+id;
 const H={
  doc:[["xnXq29-VOew","Let's Go To PIFF","Feature Documentary"],["2CG9n_tHdYk","Love Without Words","Developmental Disability"],["uNB10uX2Tx8","Breaking Barriers Underground","Vale","5Kt7WwtU4Co"],["qNSVhgAlz0A","Lipedema: A Life In Secret","Amato Institute","UZhJGeLQTEk"],["xvr5YrFQ4o8","Lipedema Treatment","Amato Institute"]],
  mv:[["9wFtnli4Z4w","Pedro Paulo & Alex - Acústico","Desbotequei (Ai Bebê) (Live)"],["4U92NlPIRDk","Izzumi, YuKarlling & Janine Dsiedzic","My Dreams"],["m-cox5PEdn0","The Old Skull Guz","Lyre (Official Video)"],["K5-mvhDL2wc","Gabriel Nieri","Solteirizar (Clipe Oficial)"],["MK11F_uPTHE","The Old Skull Guz","Mutt Dog (Official Video)"],["XSdH7bYNo5c","YuKarlling","My Next Mistake (Oficial Music Video)"],["Pbw0yEt6oGg","Banda Matriz","O Sonho É Bem Maior"]],
- sf:[["LBJ4SHIGtR0","The Green Room","Short Film"],["PYC8Ckqxm0s","Dosa","Short Film"],["vUGSWHPxo-8","The Plan","Short Film"],["jUx8JzUsCz8","Can You Hear It?","Short Film"],["ypk6nEwafDY","An Urban Legend","Short Film"]],
+ sf:[["LBJ4SHIGtR0","The Green Room",""],["PYC8Ckqxm0s","Dosa",""],["vUGSWHPxo-8","The Plan",""],["jUx8JzUsCz8","Can You Hear It?",""],["ypk6nEwafDY","An Urban Legend",""]],
  cc:[["395cXNSJiY0","Haimat Motorsports","2026 Season"],["vC5fehce8IY","Carrera","Paint My Ride - Toronto"],["4CtMTSCmWSk","WeBurger","2026 Collection","weburger"],["uY4tGNk69M4","Catherine Gregório","Real Estate"]]
 };
 // Same title and subtitle as on the home page, matched by video or image id
@@ -220,8 +278,7 @@ const P={
  "documentary":["Documentary",[["xnXq29-VOew","Let's Go To PIFF"],["2CG9n_tHdYk","Love Without Words: A Portrait of Autism"],["5Kt7WwtU4Co","Breaking Barriers Underground"],["UZhJGeLQTEk","Lipedema: A Life In Secret"],["mX20kKH757U","The Old Skull Guz","Sex & Sadness"],["xvr5YrFQ4o8","Lipedema Treatment"]]],
  "short-film":["Short Film",[["LBJ4SHIGtR0","THE GREEN ROOM | AWARD WINNING SHORT FILM | Drama, Comedy | 2026."],["PYC8Ckqxm0s","DOSA | Award Winning Short Film | Comedy - Thriller | Ft. Gauri Prasad"],["vUGSWHPxo-8","The Plan"],["jUx8JzUsCz8","Can You Hear It?"],["ypk6nEwafDY","An Urban Legend"]]],
  "music-video":["Music Video",[["4U92NlPIRDk","Izzumi, YuKarlling & Janine Dsiedzic - My Dreams (Oficial Music Video)"],["m-cox5PEdn0","The Old Skull Guz - Lyre (Official Video)"],["9wFtnli4Z4w","Pedro Paulo & Alex - Desbotequei (Ai Bebê) (Acústico / Ao Vivo)"],["K5-mvhDL2wc","Gabriel Nieri - Solteirizar (Clipe Oficial)"],["MK11F_uPTHE","The Old Skull Guz - Mutt Dog (Official Video)"],["XSdH7bYNo5c","YuKarlling - My Next Mistake (Oficial Music Video)"],["Pbw0yEt6oGg","Matriz - O Sonho é Bem Maior (Official Video)"]]],
- "content-creation":["Content Creation",[["395cXNSJiY0","Haimat Motorsports - October, 2026"],["14qHBhMUcQ8","Cartini Racing","2026 Season"],["4CtMTSCmWSk","WeBurger - 2026 Collection"],["vC5fehce8IY","Carrera’s Paint My Ride - Toronto"],["R-02rvEY-eo","Juliana Pazetti"]]],
- "corporate":["Corporate",[["20_81JUe5Pc","Clínica Unyca"],["8RVO17_zvyM","Fit Stadium"],["uY4tGNk69M4","Catherine Gregorio - Real Estate Toronto"],["1NAIKfnmgcI","Instituto Amato","Who We Are"]]],
+ "content-creation":["Content Creation",[["395cXNSJiY0","Haimat Motorsports - October, 2026"],["14qHBhMUcQ8","Cartini Racing","2026 Season"],["4CtMTSCmWSk","WeBurger - 2026 Collection"],["vC5fehce8IY","Carrera’s Paint My Ride - Toronto"],["R-02rvEY-eo","Juliana Pazetti"],["20_81JUe5Pc","Clínica Unyca"],["8RVO17_zvyM","Fit Stadium"],["uY4tGNk69M4","Catherine Gregorio - Real Estate Toronto"],["1NAIKfnmgcI","Instituto Amato","Who We Are"]]],
  // Project pages
  "drey-pushing-through":["Drey: Pushing Through",[]],
  "dicks-of-hanlanz":["Dicks of Hanlanz",[]]
@@ -282,20 +339,23 @@ if(!reduce)setInterval(()=>{if(!hHold&&pl.hidden&&!document.hidden&&!homeView.hi
 const home=()=>{sl.scrollLeft=HERO.length*sw();cars.forEach(c=>{const tr=c.querySelector(".track"),k=tr.children[c.loopN+1];if(k)tr.scrollLeft=k.offsetLeft-(tr.clientWidth-k.offsetWidth)/2})};
 requestAnimationFrame(home);
 
-const homeView=document.getElementById("home-view"),pageView=document.getElementById("page-view"),aboutView=document.getElementById("about-view");
+const homeView=document.getElementById("home-view"),pageView=document.getElementById("page-view"),aboutView=document.getElementById("about-view"),contactView=document.getElementById("contact-view");
 const btn=document.getElementById("menuBtn"),menu=document.getElementById("menu");
 const setMenu=o=>{btn.setAttribute("aria-expanded",o);menu.classList.toggle("open",o)};
 btn.addEventListener("click",()=>setMenu(btn.getAttribute("aria-expanded")!=="true"));
 addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
 document.addEventListener("click",e=>{if(!menu.contains(e.target)&&!btn.contains(e.target))setMenu(false)});
 
+const WORK=["documentary","music-video","short-film","content-creation"],subnav=document.getElementById("subnav");
 function route(){
-  const h=location.hash.slice(1),p=P[h],ab=h==="about",wasHidden=homeView.hidden;
-  homeView.hidden=!!p||ab;pageView.hidden=!p;aboutView.hidden=!ab;
+  const h0=location.hash.slice(1),h=h0==="work"?WORK[0]:h0==="corporate"?"content-creation":h0,p=P[h],ab=h==="about"||h==="contact",wasHidden=homeView.hidden,isWork=WORK.includes(h);
+  pageView.classList.toggle("work",isWork);
+  subnav.querySelectorAll("a").forEach(x=>{if(x.getAttribute("href")==="#"+h)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")});
+  homeView.hidden=!!p||ab;document.querySelector("footer").hidden=!homeView.hidden;pageView.hidden=!p;aboutView.hidden=h!=="about";contactView.hidden=h!=="contact";
   if(p){document.getElementById("pageTitle").textContent=p[0];document.getElementById("stack").innerHTML=p[1].map(([id,t,l])=>{const m=HOME[id];return m?card(id,m[0],m[1],null,true):card(id,t,l||"",null,true)}).join("");}
-  menu.querySelectorAll("a").forEach(x=>{if(x.getAttribute("href")===(p||ab?"#"+h:"#home"))x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")});
+  menu.querySelectorAll("a").forEach(x=>{if(x.getAttribute("href")===(isWork?"#work":p||ab?"#"+h:"#home"))x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")});
   setMenu(false);
-  if(h==="home"||p||ab)scrollTo({top:0,behavior:"instant"});
+  if(h==="home"||h0==="work"||p||ab)scrollTo({top:0,behavior:"instant"});
   if(wasHidden&&!homeView.hidden)requestAnimationFrame(home);
 }
 addEventListener("hashchange",route);
@@ -312,6 +372,23 @@ pl.addEventListener("click",e=>{if(e.target===pl)closePlayer()});
 addEventListener("keydown",e=>{if(e.key==="Escape")closePlayer()});
 // Mouse wheel / trackpad: up-down movement over a carousel scrolls the page, not the carousel
 document.querySelectorAll(".track,.slides").forEach(el=>el.addEventListener("wheel",e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&!e.ctrlKey){e.preventDefault();scrollBy({top:e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1),behavior:"instant"})}},{passive:false}));
+
+// Contact form: send without leaving the page; if that fails, open the visitor's email app with the message filled in
+const cf=document.getElementById("contactForm"),cst=document.getElementById("cstatus");
+cf.addEventListener("submit",async e=>{
+  e.preventDefault();if(cf._honey.value)return;
+  const btn=cf.querySelector("button"),d=Object.fromEntries(new FormData(cf));btn.disabled=true;cst.textContent="Sending…";
+  try{
+    const r=await fetch("https://formsubmit.co/ajax/info@vaasmediahouse.com",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||String(j.success)!=="true")throw 0;
+    cf.reset();cst.textContent="Thank you! Your message was sent.";
+  }catch{
+    const body=`${d.message}\n\n${d.name}\n${d.email}${d.phone?"\n"+d.phone:""}`;
+    location.href=`mailto:info@vaasmediahouse.com?subject=${encodeURIComponent("Message from "+d.name)}&body=${encodeURIComponent(body)}`;
+    cst.textContent="Your email app should open with your message. If it doesn't, write to info@vaasmediahouse.com.";
+  }finally{btn.disabled=false}
+});
 
 addEventListener("claude:export",e=>e.detail.setRows("#stack",Object.values(P).flatMap(([cat,list])=>list.map(([id,t])=>({Category:cat,Title:t,Link:yt(id)})))));
 }
