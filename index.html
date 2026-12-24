@@ -31,15 +31,17 @@
 <link rel="icon" type="image/png" sizes="512x512" href="img/icon-512.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="claude:search" content="A dark portfolio website for a Toronto film producer and cinematographer, in the style of a minimal reel site. Visitors swipe through carousels of film stills for documentaries, music videos, short films and branded content, open category pages from a round menu button, and read a short bio. Each still links to the video.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@800&family=Jost:wght@300;400;500&family=Inter:wght@400&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:Jost;font-weight:300;font-display:swap;src:url(fonts/jost.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:Jost;font-weight:400;font-display:swap;src:url(fonts/jost.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:Poppins;font-weight:800;font-display:swap;src:url(fonts/poppins-800.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 :root{color-scheme:dark;--bg:#0c0c0c;--ink:#fff;--body:#dbd5c9;--line:rgb(255 255 255/.12);--logo:Poppins,"Arial Black",system-ui,sans-serif;--text:Jost,"Futura","Century Gothic",system-ui,sans-serif;--cw:clamp(300px,68vw,1000px);--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.75 var(--text);overflow-x:clip}
 img{max-width:100%;display:block}
+picture{display:contents}picture source{display:none}
 a{color:inherit;text-decoration:none}
 h1,h2,h3{margin:0;line-height:1.05}
 /* bold titles: Poppins ExtraBold; everything else: thin geometric like MEDIA HOUSE */
@@ -199,7 +201,7 @@ footer>a:hover{color:#fff}
   <p class="foot">VAAS MEDIA HOUSE<span>Toronto, Canada</span></p>
 </nav>
 
-<a class="logo" href="#home" aria-label="Vaas Media House, home"><img src="img/logo.png" alt="Vaas Media House"></a>
+<a class="logo" href="#home" aria-label="Vaas Media House, home"><picture><source type="image/webp" srcset="img/logo.webp"><img src="img/logo.png" alt="Vaas Media House" width="600" height="343"></picture></a>
 
 <main id="home-view">
   <section class="hero" aria-label="Featured work">
@@ -233,7 +235,7 @@ footer>a:hover{color:#fff}
 </main>
 
 <main id="about-view" class="about" hidden>
-  <img src="img/portrait.jpg" alt="Emanuel Vasconcelos">
+  <picture><source type="image/avif" srcset="img/s/portrait-480.avif 480w,img/s/portrait-900.avif 900w" sizes="467px"><img src="img/portrait.jpg" alt="Emanuel Vasconcelos" loading="lazy"></picture>
   <div class="bio">
   <h1 class="ttl">Emanuel Vasconcelos</h1>
   <h3>Producer | Director | Cinematographer</h3>
@@ -295,8 +297,15 @@ const Z={};
 const IMG={"4CtMTSCmWSk":"weburger"};
 const zs=id=>Z[id]?` style="scale:${Z[id][0]};transform-origin:50% ${Z[id][1]}%"`:"";
 const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// Pictures: small AVIF copies in img/s (made from img/<name>.jpg at 640, 960, 1280 and 1920 wide); the browser takes the size it needs, old browsers get the jpg.
+// SMALL = originals only 1280 wide. WIDE = originals wider than 16:9 (how much wider), which need a bit more resolution to fill the card.
+const SMALL=["14qHBhMUcQ8","395cXNSJiY0","4U92NlPIRDk","LBJ4SHIGtR0","PYC8Ckqxm0s","XSdH7bYNo5c","m-cox5PEdn0","vUGSWHPxo-8","ypk6nEwafDY"],WIDE={"5Kt7WwtU4Co":1.07,"20_81JUe5Pc":1.07,"2CG9n_tHdYk":1.34,"xnXq29-VOew":1.04,"UZhJGeLQTEk":1.07,"mX20kKH757U":1.34};
+const pic=(img,alt,hero,first)=>{
+  const k=WIDE[img]||1,vw=n=>Math.round(n*k)+"vw",set=[640,960,1280,1920].filter(w=>w<1920||!SMALL.includes(img)).map(w=>`img/s/${img}-${w}.avif ${w}w`).join(",");
+  const sizes=hero?`(max-width:700px) ${vw(100)}, min(${vw(90)}, calc(${Math.round(178*k)}vh - ${Math.round(220*k)}px))`:`(min-width:761px) ${vw(50)}, ${vw(100)}`;
+  return `<picture><source type="image/avif" srcset="${set}" sizes="${sizes}"><img ${first?'fetchpriority="high"':'loading="lazy"'} src="img/${img}.jpg" alt="${esc(alt)}"${zs(img)}></picture>`};
 const play='<span class="play"><svg viewBox="0 0 10 12" fill="#fff"><path d="M0 0l10 6-10 6z"/></svg></span>';
-const card=(id,t,l,img,lazy,clone)=>(img=img||IMG[id]||id,`<a class="item" data-v="${id}" role="button"${clone?' aria-hidden="true" tabindex="-1"':' tabindex="0"'}><span class="card"><img src="img/${img}.jpg" alt="${esc(t)}${l?" – "+esc(l):""}"${zs(img)}${lazy?' loading="lazy"':''}>${play}</span><span class="cap"><span class="t">${esc(t)}</span>${l?`<span class="l">${esc(l)}</span>`:""}</span></a>`);
+const card=(id,t,l,img,lazy,clone)=>(img=img||IMG[id]||id,`<a class="item" data-v="${id}" role="button"${clone?' aria-hidden="true" tabindex="-1"':' tabindex="0"'}><span class="card">${pic(img,t+(l?" – "+l:""),false,!lazy)}${play}</span><span class="cap"><span class="t">${esc(t)}</span>${l?`<span class="l">${esc(l)}</span>`:""}</span></a>`);
 const arrow=d=>`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="${d}"/></svg>`;
 
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -325,8 +334,8 @@ cars.forEach((c,ci)=>{
 });
 // Full-page featured carousel: [video id, image, alt]
 const HERO=[["xnXq29-VOew","xnXq29-VOew","Let's Go To PIFF"],["m-cox5PEdn0","m-cox5PEdn0","The Old Skull Guz"],["4U92NlPIRDk","4U92NlPIRDk","My Dreams"],["395cXNSJiY0","395cXNSJiY0","Haimat Motorsports"],["4CtMTSCmWSk","weburger","We Burger"],["vC5fehce8IY","vC5fehce8IY","Carrera"]];
-const sl=document.getElementById("slides");
-const slides=k=>HERO.map(([id,img,alt],i)=>`<a class="slide" data-v="${id}" role="button" aria-label="${esc(alt)}"${k!==1?' aria-hidden="true" tabindex="-1"':' tabindex="0"'}><img src="img/${img}.jpg" alt="${esc(alt)}"${zs(img)}${k!==1||i?' loading="lazy"':''}>${play}</a>`).join("");
+const sl=document.getElementById("slides"),onHome=!location.hash||location.hash==="#home";
+const slides=k=>HERO.map(([id,img,alt],i)=>`<a class="slide" data-v="${id}" role="button" aria-label="${esc(alt)}"${k!==1?' aria-hidden="true" tabindex="-1"':' tabindex="0"'}>${pic(img,alt,true,k===1&&!i&&onHome)}${play}</a>`).join("");
 sl.innerHTML=slides(0)+slides(1)+slides(2);
 const hNorm=loop(sl,HERO.length);
 const sw=()=>sl.children[1].offsetLeft-sl.children[0].offsetLeft;
@@ -358,7 +367,7 @@ function route(){
   pageView.classList.toggle("work",isWork);
   subnav.querySelectorAll("a").forEach(x=>{if(x.getAttribute("href")==="#"+h)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")});
   homeView.hidden=!!p||ab;document.querySelector("footer").hidden=!homeView.hidden;pageView.hidden=!p;aboutView.hidden=h!=="about";contactView.hidden=h!=="contact";
-  if(p){document.getElementById("pageTitle").textContent=p[0];document.getElementById("stack").innerHTML=p[1].map(([id,t,l])=>{const m=HOME[id];return m?card(id,m[0],m[1],null,true):card(id,t,l||"",null,true)}).join("");}
+  if(p){document.getElementById("pageTitle").textContent=p[0];document.getElementById("stack").innerHTML=p[1].map(([id,t,l],i)=>{const m=HOME[id],lazy=i>1;return m?card(id,m[0],m[1],null,lazy):card(id,t,l||"",null,lazy)}).join("");}
   menu.querySelectorAll("a").forEach(x=>{if(x.getAttribute("href")===(isWork?"#work":p||ab?"#"+h:"#home"))x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")});
   setMenu(false);
   if(h==="home"||h0==="work"||p||ab)scrollTo({top:0,behavior:"instant"});
@@ -378,6 +387,9 @@ document.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;c
 document.getElementById("playerClose").addEventListener("click",closePlayer);
 pl.addEventListener("click",e=>{if(e.target===pl)closePlayer()});
 addEventListener("keydown",e=>{if(e.key==="Escape")closePlayer()});
+// Connect to YouTube as soon as a video is pointed at or touched, so it starts sooner after the click
+const warm=e=>{if(!e.target.closest?.("a.item,a.slide"))return;removeEventListener("pointerover",warm);removeEventListener("touchstart",warm);for(const u of["https://www.youtube-nocookie.com","https://i.ytimg.com"]){const k=document.createElement("link");k.rel="preconnect";k.href=u;document.head.append(k)}};
+addEventListener("pointerover",warm,{passive:true});addEventListener("touchstart",warm,{passive:true});
 // Mouse wheel / trackpad: up-down movement over a carousel scrolls the page, not the carousel
 document.querySelectorAll(".track,.slides").forEach(el=>el.addEventListener("wheel",e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&!e.ctrlKey){e.preventDefault();scrollBy({top:e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1),behavior:"instant"})}},{passive:false}));
 
