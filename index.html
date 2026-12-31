@@ -58,6 +58,11 @@ h1,h2,h3{margin:0;line-height:1.05}
 #menuBtn .x{display:none}
 #menuBtn[aria-expanded=true] .x{display:block}
 #menuBtn[aria-expanded=true] .bars{display:none}
+/* languages, top left, level with the menu button */
+#lang{position:absolute;top:30px;left:22px;z-index:10;height:58px;display:flex;align-items:center}
+#lang button{border:0;background:none;cursor:pointer;padding:12px 10px;font:400 13px/1 var(--text);letter-spacing:.1em;color:#8a8a8a;transition:color .3s}
+#lang button:hover,#lang button[aria-pressed=true]{color:#fff}
+@media(max-width:700px){#lang{left:12px}#lang button{padding:14px 8px;font-size:12.5px;letter-spacing:.06em}}
 #menu{position:fixed;top:0;right:0;bottom:0;z-index:20;width:min(340px,100vw);display:flex;flex-direction:column;padding:118px 36px 30px;background:linear-gradient(160deg,#262626,#121212);box-shadow:-20px 0 60px rgb(0 0 0/.55);overflow-y:auto;visibility:hidden;transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.7,.2,1),visibility .4s}
 #menu.open{visibility:visible;transform:none}
 #menu a{display:block;font:800 21px/1.15 var(--logo);text-transform:uppercase;padding:9px 0;color:#fff}
@@ -215,6 +220,7 @@ footer>a:hover{color:#fff}
   <svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9h16M4 12.5h16M4 16h16"/></svg>
   <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg>
 </button>
+<div id="lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-lang="fr" lang="fr" aria-label="Français" aria-pressed="false">FR</button><button type="button" data-lang="pt" lang="pt" aria-label="Português" aria-pressed="false">PT</button></div>
 <nav id="menu" aria-label="Main">
   <a href="#home">Home</a>
   <a href="#work">Work</a>
@@ -325,6 +331,111 @@ footer>a:hover{color:#fff}
 <script>
 {
 document.getElementById("year").textContent=new Date().getFullYear();document.getElementById("hyear").textContent=Math.max(2027,new Date().getFullYear());
+// Languages: English is the text in the page itself; TR holds [French (Canada), Portuguese (Brazil)] for each English text.
+// Film titles, festival names and people's names stay as they are. Text with no entry here stays in English.
+const TR={
+"Home":["Accueil","Início"],
+"Work":["Réalisations","Trabalhos"],
+"About Me":["À propos","Sobre mim"],
+"Contact":["Contact","Contato"],
+"Projects":["Projets","Projetos"],
+"Toronto, Canada":["Toronto, Canada","Toronto, Canadá"],
+"Toronto, ON, Canada":["Toronto, ON, Canada","Toronto, ON, Canadá"],
+"Documentary":["Documentaire","Documentário"],
+"Music Video":["Vidéoclip","Videoclipe"],
+"Short Film":["Court métrage","Curta-metragem"],
+"Content Creation":["Création de contenu","Criação de conteúdo"],
+"Send me a message":["Envoyez-moi un message","Envie-me uma mensagem"],
+"Name":["Nom","Nome"],
+"Email":["Courriel","E-mail"],
+"Phone":["Téléphone","Telefone"],
+"Message":["Message","Mensagem"],
+"Send":["Envoyer","Enviar"],
+"Sending…":["Envoi en cours…","Enviando…"],
+"Thank you! Your message was sent.":["Merci ! Votre message a été envoyé.","Obrigado! Sua mensagem foi enviada."],
+"Sorry, your message couldn't be sent. Please try again in a moment, or write to info@vaasmediahouse.com.":["Désolé, votre message n’a pas pu être envoyé. Veuillez réessayer dans un instant ou écrire à info@vaasmediahouse.com.","Desculpe, não foi possível enviar sua mensagem. Tente novamente em instantes ou escreva para info@vaasmediahouse.com."],
+"Vaas Media House. All Rights Reserved.":["Vaas Media House. Tous droits réservés.","Vaas Media House. Todos os direitos reservados."],
+"Producer | Director | Cinematographer":["Producteur | Réalisateur | Directeur photo","Produtor | Diretor | Diretor de fotografia"],
+"Emanuel Vasconcelos is a Toronto-based documentary producer, director and cinematographer. His work spans documentaries, short films, music videos, and branded content, with productions filmed across Canada, the United States, and Brazil. His projects have earned recognition at prestigious international film festivals worldwide. His films have screened at international festivals from Lisbon and London to New York, Los Angeles, Toronto, Vancouver and Mumbai, and his YouTube productions have surpassed 280 million views.":["Emanuel Vasconcelos est un producteur, réalisateur et directeur photo de documentaires établi à Toronto. Son travail couvre le documentaire, le court métrage, le vidéoclip et le contenu de marque, avec des productions tournées au Canada, aux États-Unis et au Brésil. Ses projets ont été salués dans de prestigieux festivals de films internationaux partout dans le monde. Ses films ont été présentés dans des festivals internationaux, de Lisbonne et Londres à New York, Los Angeles, Toronto, Vancouver et Mumbai, et ses productions sur YouTube ont dépassé les 280 millions de vues.","Emanuel Vasconcelos é produtor, diretor e diretor de fotografia de documentários, radicado em Toronto. Seu trabalho abrange documentários, curtas-metragens, videoclipes e conteúdo de marca, com produções filmadas no Canadá, nos Estados Unidos e no Brasil. Seus projetos foram reconhecidos em prestigiados festivais internacionais de cinema ao redor do mundo. Seus filmes foram exibidos em festivais internacionais, de Lisboa e Londres a Nova York, Los Angeles, Toronto, Vancouver e Mumbai, e suas produções no YouTube já ultrapassaram 280 milhões de visualizações."],
+"Originally from São Paulo, Brazil, Emanuel studied Cinematography and Executive Production at the Academia Internacional de Cinema (AIC). After moving to Canada, he further developed his storytelling skills through advanced film and television programs at Centennial College and Humber College, focusing on producing, writing, and story development.":["Originaire de São Paulo, au Brésil, Emanuel a étudié la direction photo et la production exécutive à l’Academia Internacional de Cinema (AIC). Après son arrivée au Canada, il a perfectionné son art du récit dans des programmes avancés de cinéma et de télévision au Centennial College et au Humber College, axés sur la production, la scénarisation et le développement d’histoires.","Natural de São Paulo, Emanuel estudou Direção de Fotografia e Produção Executiva na Academia Internacional de Cinema (AIC). Depois de se mudar para o Canadá, aprimorou sua narrativa em programas avançados de cinema e televisão no Centennial College e no Humber College, com foco em produção, roteiro e desenvolvimento de histórias."],
+"Blending technical precision with a strong emotional sensibility, Emanuel brings a thoughtful, hands-on approach to every project, collaborating with creative partners to tell impactful stories for global audiences.":["Alliant précision technique et grande sensibilité émotionnelle, Emanuel aborde chaque projet avec soin et s’y investit concrètement, en collaborant avec des partenaires créatifs pour raconter des histoires marquantes à des publics du monde entier.","Unindo precisão técnica a uma forte sensibilidade emocional, Emanuel conduz cada projeto com cuidado e participação direta, colaborando com parceiros criativos para contar histórias impactantes para públicos do mundo todo."],
+"Emanuel is developing several documentaries: \"Rez Dogs,\" about Indigenous communities; \"Drey: Pushing Through,\" about immigrant stories; and \"Let's Go To PIFF,\" about a group of people with developmental disabilities who make their own short films for a big-screen festival.":["Emanuel développe actuellement plusieurs documentaires : « Rez Dogs », sur les communautés autochtones ; « Drey: Pushing Through », sur des histoires d’immigrants ; et « Let’s Go To PIFF », sur un groupe de personnes ayant un trouble du développement qui réalisent leurs propres courts métrages pour un festival sur grand écran.","Emanuel está desenvolvendo vários documentários: “Rez Dogs”, sobre comunidades indígenas; “Drey: Pushing Through”, sobre histórias de imigrantes; e “Let’s Go To PIFF”, sobre um grupo de pessoas com deficiências do desenvolvimento que fazem seus próprios curtas-metragens para um festival na tela grande."],
+"5 Awards":["5 prix","5 prêmios"],
+"10 Official Selections":["10 sélections officielles","10 seleções oficiais"],
+"in Film Festivals":["dans des festivals de films","em festivais de cinema"],
+"280 million+":["+ de 280 millions","+ de 280 milhões"],
+"YouTube views":["de vues sur YouTube","de visualizações no YouTube"],
+"Silver Award":["Prix d’argent","Prêmio de Prata"],
+"Award Winner":["Film primé","Filme premiado"],
+"Best Comedy":["Meilleure comédie","Melhor Comédia"],
+"Canada":["Canada","Canadá"],
+"Official Selection":["Sélection officielle","Seleção Oficial"],
+"Winner, Best Film":["Lauréat, meilleur film","Vencedor, Melhor Filme"],
+"of the Festival":["du festival","do Festival"],
+"Winner, Best Comedy":["Lauréat, meilleure comédie","Vencedor, Melhor Comédia"],
+"Qualifying":["Qualifié","Qualificado"],
+"November 2025":["novembre 2025","novembro de 2025"],
+"July 2025":["juillet 2025","julho de 2025"],
+"Short category,":["Catégorie court métrage,","Categoria curta-metragem,"],
+"Fall 2025":["automne 2025","outono de 2025"],
+"Feature Documentary":["Long métrage documentaire","Documentário de longa-metragem"],
+"Developmental Disability":["Trouble du développement","Deficiência do desenvolvimento"],
+"Amato Institute":["Institut Amato","Instituto Amato"],
+"Award-winning short film":["Court métrage primé","Curta-metragem premiado"],
+"Desbotequei (Ai Bebê) (Live)":["Desbotequei (Ai Bebê) (En concert)","Desbotequei (Ai Bebê) (Ao Vivo)"],
+"Lyre (Official Video)":["Lyre (Clip officiel)","Lyre (Clipe Oficial)"],
+"Mutt Dog (Official Video)":["Mutt Dog (Clip officiel)","Mutt Dog (Clipe Oficial)"],
+"My Next Mistake (Official Music Video)":["My Next Mistake (Clip officiel)","My Next Mistake (Clipe Oficial)"],
+"Solteirizar (Clipe Oficial)":["Solteirizar (Clip officiel)","Solteirizar (Clipe Oficial)"],
+"2026 Season":["Saison 2026","Temporada 2026"],
+"2026 Collection":["Collection 2026","Coleção 2026"],
+"Real Estate":["Immobilier","Imóveis"],
+"Who We Are":["Qui nous sommes","Quem somos"],
+"Vaas Media House | Toronto, Canada":["Vaas Media House | Toronto, Canada","Vaas Media House | Toronto, Canadá"],
+"Menu":["Menu","Menu"],
+"Main":["Principal","Principal"],
+"Language":["Langue","Idioma"],
+"Video player":["Lecteur vidéo","Player de vídeo"],
+"Close video":["Fermer la vidéo","Fechar vídeo"],
+"Vaas Media House, home":["Vaas Media House, accueil","Vaas Media House, início"],
+"Featured work":["Réalisations en vedette","Trabalhos em destaque"],
+"Previous":["Précédent","Anterior"],
+"Next":["Suivant","Próximo"],
+"Awards and festivals":["Prix et festivals","Prêmios e festivais"],
+"Social media":["Réseaux sociaux","Redes sociais"]
+};
+const LANGS=["en","fr","pt"],langBox=document.getElementById("lang"),enText=new WeakMap(),tidy=s=>s.replace(/\s+/g," ").trim();
+let lang=new URLSearchParams(location.search).get("lang");
+if(!LANGS.includes(lang)){try{lang=localStorage.getItem("lang")}catch{}}
+if(!LANGS.includes(lang))lang="en";
+const say=s=>lang!=="en"&&Object.hasOwn(TR,s)?TR[s][LANGS.indexOf(lang)-1]:s;
+const translate=()=>{
+  document.documentElement.lang={en:"en",fr:"fr-CA",pt:"pt-BR"}[lang];
+  langBox.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  for(let n;n=w.nextNode();){
+    if(!n.data.trim()||n.parentElement.closest("script,style,[data-film],#cstatus,#lang"))continue; // [data-film] = laurels to copy from, always English
+    if(!enText.has(n))enText.set(n,n.data);
+    const o=enText.get(n),k=tidy(o),v=say(k),d=v===k?o:o.match(/^\s*/)[0]+v+o.match(/\s*$/)[0];
+    if(n.data!==d)n.data=d;
+  }
+  document.body.querySelectorAll("[aria-label],img[alt]").forEach(el=>{
+    const a=el.hasAttribute("aria-label")?"aria-label":"alt";
+    if(!enText.has(el))enText.set(el,el.getAttribute(a));
+    el.setAttribute(a,enText.get(el).split(" – ").map(say).join(" – "));
+  });
+  if(!enText.has(document))enText.set(document,document.title);
+  document.title=say(enText.get(document));
+  const st=document.getElementById("cstatus");if(st.dataset.en)st.textContent=say(st.dataset.en);
+};
+langBox.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  lang=b.dataset.lang;try{localStorage.setItem("lang",lang)}catch{}
+  // the address carries the language, so a copied link opens in it
+  try{const u=new URL(location.href);if(lang==="en")u.searchParams.delete("lang");else u.searchParams.set("lang",lang);history.replaceState(history.state,"",u)}catch{}
+  translate();
+});
+
 const yt=id=>"https://www.youtube.com/watch?v="+id;
 // Home carousels: [video id, title, label, image]
 const H={
@@ -424,6 +535,7 @@ function route(){
   homeView.hidden=!!p||ab;document.querySelector("footer").hidden=!homeView.hidden;pageView.hidden=!p;aboutView.hidden=h!=="about";contactView.hidden=h!=="contact";
   if(p){document.getElementById("pageTitle").textContent=p[0];document.getElementById("stack").innerHTML=p[1].map(([id,t,l],i)=>{const m=HOME[id],lazy=i>1;const c=m?card(id,m[0],m[1],null,lazy):card(id,t,l||"",null,lazy),w=document.querySelector(`[data-film="${id}"]`);return w?`<div class="won">${c}${w.outerHTML.replace(" data-film="," data-of=")}</div>`:c}).join("");}
   menu.querySelectorAll("a").forEach(x=>{if(x.getAttribute("href")===(isWork?"#work":p||ab?"#"+h:"#home"))x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")});
+  translate();
   setMenu(false);
   if(h==="home"||h0==="work"||p||ab)scrollTo({top:0,behavior:"instant"});
   if(wasHidden&&!homeView.hidden)requestAnimationFrame(home);
@@ -451,19 +563,20 @@ document.querySelectorAll(".track,.slides").forEach(el=>el.addEventListener("whe
 // Contact form: sends straight to info@vaasmediahouse.com through Web3Forms without leaving the page.
 // If the quick send is blocked, the form is posted the classic way and Web3Forms brings the visitor back here.
 const cf=document.getElementById("contactForm"),cst=document.getElementById("cstatus"),SENT="Thank you! Your message was sent.";
+const tell=s=>{cst.dataset.en=s;cst.textContent=say(s)};
 const FAIL="Sorry, your message couldn't be sent. Please try again in a moment, or write to info@vaasmediahouse.com.";
-if(new URLSearchParams(location.search).has("sent")){cst.textContent=SENT;history.replaceState(null,"",location.pathname+"#contact");route()}
+if(new URLSearchParams(location.search).has("sent")){tell(SENT);history.replaceState(null,"",location.pathname+"#contact");route()}
 cf.addEventListener("submit",async e=>{
   e.preventDefault();if(cf.botcheck.checked)return;
-  const btn=cf.querySelector("button"),d=Object.fromEntries(new FormData(cf));delete d.botcheck;delete d.redirect;btn.disabled=true;cst.textContent="Sending…";
+  const btn=cf.querySelector("button"),d=Object.fromEntries(new FormData(cf));delete d.botcheck;delete d.redirect;btn.disabled=true;tell("Sending…");
   // give up on the quick send after 15 seconds so the page never stays on "Sending…"
   const ac=new AbortController(),t=setTimeout(()=>ac.abort(),15000);
   let r,j;
   try{r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d),signal:ac.signal});j=await r.json().catch(()=>({}))}
-  catch{clearTimeout(t);btn.disabled=false;cf.submit();setTimeout(()=>{if(cst.textContent==="Sending…")cst.textContent=FAIL},10000);return}
+  catch{clearTimeout(t);btn.disabled=false;cf.submit();setTimeout(()=>{if(cst.dataset.en==="Sending…")tell(FAIL)},10000);return}
   clearTimeout(t);
-  if(r.ok&&j.success!==false){cf.reset();cst.textContent=SENT}
-  else{console.warn("Web3Forms:",j.message||r.status);cst.textContent=FAIL}
+  if(r.ok&&j.success!==false){cf.reset();tell(SENT)}
+  else{console.warn("Web3Forms:",j.message||r.status);tell(FAIL)}
   btn.disabled=false;
 });
 
