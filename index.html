@@ -75,7 +75,7 @@ h1,h2,h3{margin:0;line-height:1.05}
 @media(max-width:700px){:root{--cw:84vw}#menuBtn{right:20px}.hero{--scap:84vw}}
 
 /* home page is one screen: logo on top, the carousel fills the rest (16px gap at the bottom, like the gap between slides) */
-.hero{--hh:max(220px,calc(100svh - 75px - var(--lw)*.2745 - 16px));--sw:min(calc(var(--hh)*16/9),var(--scap,90vw));position:relative;height:var(--hh)}
+.hero{--hh:max(220px,calc(100svh - 75px - var(--lw)*.2745 - var(--extra)));--sw:min(calc(var(--hh)*16/9),var(--scap,90vw));position:relative;height:var(--hh)}
 .slides{display:flex;align-items:center;gap:16px;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:calc((100% - var(--sw))/2)}
 .slides::-webkit-scrollbar{display:none}
 /* slides are always 16:9: as tall as the screen allows, at most 90% of its width so the next ones peek in */
@@ -181,6 +181,32 @@ footer>a:hover{color:#fff}
 /* phones: About Me fully centred; Work bar two per line */
 @media(max-width:760px){.about .bio,.about h1,.about h3,.about p{text-align:center}}
 @media(max-width:700px){.page.work .subnav{display:grid;grid-template-columns:auto auto;justify-content:center;justify-items:center;gap:6px 26px}}
+
+/* home: two small footers, bottom left and bottom right */
+.homebar{display:flex;justify-content:space-between;align-items:center;gap:16px;height:44px;padding-inline:32px;font:400 10.5px/1.65 var(--text);text-transform:uppercase;letter-spacing:.1em;color:#bdbdbd}
+.hero{--extra:44px}
+@media(max-width:700px){#home-view{padding-bottom:0}.hero,.homebar{margin-top:auto}.homebar{padding-inline:20px}}
+/* About Me: laurels */
+.about .awards{grid-column:1/-1;margin-top:clamp(8px,2vw,24px);text-align:center}
+.sum{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:28px clamp(28px,5vw,64px)}
+.sum li{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.sum svg{flex:none;width:36px;height:78px;fill:#dcdcdc}.sum svg.r{transform:scaleX(-1)}
+.sum b{display:block;font:800 clamp(18px,2vw,22px)/1.2 var(--logo);text-transform:uppercase;color:#fff}
+.sum small{display:block;margin-top:4px;font:400 15px/1.3 var(--text);color:#bdbdbd}
+.laurels{list-style:none;margin:0 0 clamp(36px,4.5vw,56px);padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:32px 20px}
+.laurels li{flex:0 0 calc((100% - 60px)/4);display:flex;align-items:center;justify-content:center;gap:0}
+.laurels li>span{flex:none;white-space:nowrap}
+.laurels li small:first-child{padding-inline:7px}
+.laurels svg{flex:none;width:36px;height:78px;fill:#dcdcdc}.laurels svg.r{transform:scaleX(-1)}
+.laurels li b{display:block;margin:4px 0;font:800 13.5px/1.25 var(--logo);color:#fff;text-wrap:balance}
+.laurels li small{display:block;font:400 12.5px/1.35 var(--text);color:#bdbdbd;text-wrap:balance}
+@media(max-width:1000px){.laurels li{flex-basis:calc((100% - 20px)/2)}}
+/* Short Film: one film per row, centred, its laurels under it */
+.page.work.films .stack{grid-template-columns:minmax(0,1000px);justify-content:center;row-gap:clamp(48px,5vw,80px)}
+@media(min-width:701px){.page.work.films .item{width:min(800px,82vw);margin-inline:auto}.page.work.films .card,.page.work.films .item{border-radius:6px}}
+.films .stack>:not(:last-child)::after{content:"";display:block;width:min(400px,60%);height:1px;background:rgb(255 255 255/.35);margin:clamp(48px,5vw,72px) auto 0}
+.won .laurels{text-align:center;margin:28px 0 0;padding:0 12px}
+@media(max-width:560px){.laurels li{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -204,6 +230,7 @@ footer>a:hover{color:#fff}
 <a class="logo" href="#home" aria-label="Vaas Media House, home"><picture><source type="image/webp" srcset="img/logo.webp"><img src="img/logo.png" alt="Vaas Media House" width="600" height="343"></picture></a>
 
 <main id="home-view">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lr" viewBox="0 0 23 50"><ellipse cx="4" rx="4.2" ry="1.6" transform="translate(21.0 4.3) rotate(-44)"/><ellipse cx="4" rx="4.2" ry="1.6" transform="translate(21.0 4.3) rotate(20)"/><ellipse cx="4" rx="4.2" ry="1.6" transform="translate(14.2 7.8) rotate(-73)"/><ellipse cx="4" rx="4.2" ry="1.6" transform="translate(14.2 7.8) rotate(-9)"/><ellipse cx="4" rx="4.2" ry="1.6" transform="translate(9.3 14.5) rotate(-97)"/><ellipse cx="4" rx="4.2" ry="1.6" transform="translate(9.3 14.5) rotate(-33)"/><ellipse cx="4" rx="4.2" ry="1.6" transform="translate(7.1 23.2) rotate(-118)"/><ellipse cx="4" rx="4.2" ry="1.6" transform="translate(7.1 23.2) rotate(-54)"/><ellipse cx="4" rx="4.2" ry="1.6" transform="translate(8.0 32.2) rotate(-138)"/><ellipse cx="4" rx="4.2" ry="1.6" transform="translate(8.0 32.2) rotate(-74)"/><ellipse cx="4" rx="4.2" ry="1.6" transform="translate(12.0 39.8) rotate(-161)"/><ellipse cx="4" rx="4.2" ry="1.6" transform="translate(12.0 39.8) rotate(-97)"/><ellipse cx="4" rx="4.2" ry="1.6" transform="translate(18.2 44.7) rotate(-188)"/><ellipse cx="4" rx="4.2" ry="1.6" transform="translate(18.2 44.7) rotate(-124)"/></symbol></svg>
   <section class="hero" aria-label="Featured work">
     <div class="slides" id="slides" tabindex="0"></div>
     <button class="nav prev" id="hPrev" type="button" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3L5 8l5 5"/></svg></button>
@@ -215,6 +242,7 @@ footer>a:hover{color:#fff}
     <a href="#short-film">Short Film</a>
     <a href="#content-creation">Content Creation</a>
   </nav>
+  <div class="homebar"><span><span id="hyear">2027</span> Vaas Media House</span><span>Toronto, Canada</span></div>
 </main>
 
 <main id="contact-view" class="page contact" hidden>
@@ -244,7 +272,32 @@ footer>a:hover{color:#fff}
   <p>Blending technical precision with a strong emotional sensibility, Emanuel brings a thoughtful, hands-on approach to every project, collaborating with creative partners to tell impactful stories for global audiences.</p>
   <p>Emanuel is developing several documentaries: "Rez Dogs," about Indigenous communities; "Drey: Pushing Through," about immigrant stories; and "Let's Go To PIFF," about a group of people with developmental disabilities who make their own short films for a big-screen festival.</p>
 </div>
+<section class="awards" aria-label="Awards and festivals">
+  <ul class="sum">
+    <li><svg aria-hidden="true"><use href="#lr"/></svg><span><b>5 Awards</b><small>in Film Festivals</small></span><svg class="r" aria-hidden="true"><use href="#lr"/></svg></li>
+    <li><svg aria-hidden="true"><use href="#lr"/></svg><span><b>10 Official Selections</b><small>in Film Festivals</small></span><svg class="r" aria-hidden="true"><use href="#lr"/></svg></li>
+    <li><svg aria-hidden="true"><use href="#lr"/></svg><span><b>280 million+</b><small>YouTube views</small></span><svg class="r" aria-hidden="true"><use href="#lr"/></svg></li>
+  </ul>
+</section>
 </main>
+
+<div hidden>
+  <ul class="laurels" data-film="LBJ4SHIGtR0">
+    <li><svg aria-hidden="true"><use href="#lr"/></svg><span><small>Silver Award</small><b>Independent<br>Shorts Awards</b><small>Los Angeles,<br>November 2025</small></span><svg class="r" aria-hidden="true"><use href="#lr"/></svg></li>
+    <li><svg aria-hidden="true"><use href="#lr"/></svg><span><small>Award Winner</small><b>IndieX Film Fest</b><small>Los Angeles,<br>July 2025</small></span><svg class="r" aria-hidden="true"><use href="#lr"/></svg></li>
+    <li><svg aria-hidden="true"><use href="#lr"/></svg><span><small>Best Comedy<br>Canada</small><b>ALTFF</b><small>Short category,<br>Fall 2025</small></span><svg class="r" aria-hidden="true"><use href="#lr"/></svg></li>
+    <li><svg aria-hidden="true"><use href="#lr"/></svg><span><small>Official Selection</small><b>IFFSA Toronto</b><small>2025</small></span><svg class="r" aria-hidden="true"><use href="#lr"/></svg></li>
+  </ul>
+  <ul class="laurels" data-film="PYC8Ckqxm0s">
+    <li><svg aria-hidden="true"><use href="#lr"/></svg><span><small>Winner, Best Film<br>of the Festival</small><b>Couch FF</b><small>Best of the Fest</small></span><svg class="r" aria-hidden="true"><use href="#lr"/></svg></li>
+    <li><svg aria-hidden="true"><use href="#lr"/></svg><span><small>Winner, Best Comedy</small><b>Toronto Independent<br>Film Festival of CIFT</b><small>2024</small></span><svg class="r" aria-hidden="true"><use href="#lr"/></svg></li>
+    <li><svg aria-hidden="true"><use href="#lr"/></svg><span><small>Qualifying</small><b>International<br>South Asian Film<br>Festival Canada</b><small>2025</small></span><svg class="r" aria-hidden="true"><use href="#lr"/></svg></li>
+    <li><svg aria-hidden="true"><use href="#lr"/></svg><span><small>Official Selection</small><b>Toronto Short<br>Film Festival</b><small>2025</small></span><svg class="r" aria-hidden="true"><use href="#lr"/></svg></li>
+    <li><svg aria-hidden="true"><use href="#lr"/></svg><span><small>Official Selection</small><b>IFFSA Toronto</b><small>2024</small></span><svg class="r" aria-hidden="true"><use href="#lr"/></svg></li>
+    <li><svg aria-hidden="true"><use href="#lr"/></svg><span><small>Official Selection</small><b>Yellowstone<br>International<br>Film Festival</b><small>2024</small></span><svg class="r" aria-hidden="true"><use href="#lr"/></svg></li>
+    <li><svg aria-hidden="true"><use href="#lr"/></svg><span><small>Official Selection</small><b>Lift-Off<br>Global Network</b><small>Sessions</small></span><svg class="r" aria-hidden="true"><use href="#lr"/></svg></li>
+  </ul>
+<ul class="laurels" data-film="vUGSWHPxo-8"><li><svg aria-hidden="true"><use href="#lr"/></svg><span><small>Official Selection</small><b>Tokyo International<br>Short Film Festival</b><small>2025</small></span><svg class="r" aria-hidden="true"><use href="#lr"/></svg></li><li><svg aria-hidden="true"><use href="#lr"/></svg><span><small>Official Selection</small><b>New York Tri-State<br>International<br>Film Festival</b><small>2025</small></span><svg class="r" aria-hidden="true"><use href="#lr"/></svg></li><li><svg aria-hidden="true"><use href="#lr"/></svg><span><small>Official Selection</small><b>First-Time<br>Filmmaker Sessions<br>Volume 12</b><small>2025</small></span><svg class="r" aria-hidden="true"><use href="#lr"/></svg></li><li><svg aria-hidden="true"><use href="#lr"/></svg><span><small>Official Selection</small><b>First-Time<br>Sessions Volume 1</b><small>2025</small></span><svg class="r" aria-hidden="true"><use href="#lr"/></svg></li></ul><ul class="laurels" data-film="jUx8JzUsCz8"><li><svg aria-hidden="true"><use href="#lr"/></svg><span><small>Official Selection</small><b>Bizarrya Short<br>Film Festival</b><small>2024</small></span><svg class="r" aria-hidden="true"><use href="#lr"/></svg></li></ul></div>
 
 <main id="page-view" class="page" hidden>
   <nav class="subnav" id="subnav" aria-label="Work">
@@ -271,13 +324,13 @@ footer>a:hover{color:#fff}
 
 <script>
 {
-document.getElementById("year").textContent=new Date().getFullYear();
+document.getElementById("year").textContent=new Date().getFullYear();document.getElementById("hyear").textContent=Math.max(2027,new Date().getFullYear());
 const yt=id=>"https://www.youtube.com/watch?v="+id;
 // Home carousels: [video id, title, label, image]
 const H={
  doc:[["xnXq29-VOew","Let's Go To PIFF","Feature Documentary"],["2CG9n_tHdYk","Love Without Words","Developmental Disability"],["uNB10uX2Tx8","Breaking Barriers Underground","Vale","5Kt7WwtU4Co"],["qNSVhgAlz0A","Lipedema: A Life In Secret","Amato Institute","UZhJGeLQTEk"],["xvr5YrFQ4o8","Lipedema Treatment","Amato Institute"]],
  mv:[["9wFtnli4Z4w","Pedro Paulo & Alex - Acústico","Desbotequei (Ai Bebê) (Live)"],["4U92NlPIRDk","Izzumi, YuKarlling & Janine Dsiedzic","My Dreams"],["m-cox5PEdn0","The Old Skull Guz","Lyre (Official Video)"],["K5-mvhDL2wc","Gabriel Nieri","Solteirizar (Clipe Oficial)"],["MK11F_uPTHE","The Old Skull Guz","Mutt Dog (Official Video)"],["XSdH7bYNo5c","YuKarlling","My Next Mistake (Official Music Video)"],["Pbw0yEt6oGg","Banda Matriz","O Sonho É Bem Maior"]],
- sf:[["LBJ4SHIGtR0","The Green Room",""],["PYC8Ckqxm0s","Dosa",""],["vUGSWHPxo-8","The Plan",""],["jUx8JzUsCz8","Can You Hear It?",""],["ypk6nEwafDY","An Urban Legend",""]],
+ sf:[["LBJ4SHIGtR0","The Green Room","Award-winning short film"],["PYC8Ckqxm0s","Dosa","Award-winning short film"],["vUGSWHPxo-8","The Plan",""],["jUx8JzUsCz8","Can You Hear It?",""],["ypk6nEwafDY","An Urban Legend",""]],
  cc:[["395cXNSJiY0","Haimat Motorsports","2026 Season"],["vC5fehce8IY","Carrera","Paint My Ride - Toronto"],["4CtMTSCmWSk","WeBurger","2026 Collection","weburger"],["uY4tGNk69M4","Catherine Gregório","Real Estate"]]
 };
 // Same title and subtitle as on the home page, matched by video or image id
@@ -295,15 +348,16 @@ const P={
 // Hide black letterbox bars that are part of the video frame itself: id -> [scale, origin %]
 const Z={};
 // Videos that use their own photo instead of a frame from the video
-const IMG={"4CtMTSCmWSk":"weburger"};
+const IMG={"4CtMTSCmWSk":"weburger","vUGSWHPxo-8":"the-plan","jUx8JzUsCz8":"can-you-hear-it"};
 const zs=id=>Z[id]?` style="scale:${Z[id][0]};transform-origin:50% ${Z[id][1]}%"`:"";
 const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 // Pictures: small AVIF copies in img/s (made from img/<name>.jpg at 640, 960, 1280 and 1920 wide); the browser takes the size it needs, old browsers get the jpg.
 // SMALL = originals only 1280 wide. WIDE = originals wider than 16:9 (how much wider), which need a bit more resolution to fill the card.
-const SMALL=["14qHBhMUcQ8","395cXNSJiY0","4U92NlPIRDk","LBJ4SHIGtR0","PYC8Ckqxm0s","XSdH7bYNo5c","m-cox5PEdn0","vUGSWHPxo-8","ypk6nEwafDY"],WIDE={"5Kt7WwtU4Co":1.07,"20_81JUe5Pc":1.07,"2CG9n_tHdYk":1.34,"xnXq29-VOew":1.04,"UZhJGeLQTEk":1.07,"mX20kKH757U":1.34};
+const SMALL=["14qHBhMUcQ8","395cXNSJiY0","4U92NlPIRDk","LBJ4SHIGtR0","PYC8Ckqxm0s","XSdH7bYNo5c","m-cox5PEdn0","the-plan","ypk6nEwafDY"],WIDE={"5Kt7WwtU4Co":1.07,"20_81JUe5Pc":1.07,"2CG9n_tHdYk":1.34,"xnXq29-VOew":1.04,"UZhJGeLQTEk":1.07,"mX20kKH757U":1.34};
+const FILMS=["LBJ4SHIGtR0","PYC8Ckqxm0s","the-plan","can-you-hear-it","ypk6nEwafDY"]; // shown one per row, up to 800px wide
 const pic=(img,alt,hero,first)=>{
   const k=WIDE[img]||1,vw=n=>Math.round(n*k)+"vw",set=[640,960,1280,1920].filter(w=>w<1920||!SMALL.includes(img)).map(w=>`img/s/${img}-${w}.avif ${w}w`).join(",");
-  const sizes=hero?`(max-width:700px) ${vw(100)}, min(${vw(90)}, calc(${Math.round(178*k)}vh - ${Math.round(220*k)}px))`:`(min-width:761px) ${vw(50)}, ${vw(100)}`;
+  const sizes=hero?`(max-width:700px) ${vw(100)}, min(${vw(90)}, calc(${Math.round(178*k)}vh - ${Math.round(220*k)}px))`:FILMS.includes(img)?"(min-width:701px) min(800px, 82vw), 100vw":`(min-width:761px) ${vw(50)}, ${vw(100)}`;
   return `<picture><source type="image/avif" srcset="${set}" sizes="${sizes}"><img ${first?'fetchpriority="high"':'loading="lazy"'} src="img/${img}.jpg" alt="${esc(alt)}"${zs(img)}></picture>`};
 const play='<span class="play"><svg viewBox="0 0 10 12" fill="#fff"><path d="M0 0l10 6-10 6z"/></svg></span>';
 const card=(id,t,l,img,lazy,clone)=>(img=img||IMG[id]||id,`<a class="item" data-v="${id}" role="button"${clone?' aria-hidden="true" tabindex="-1"':' tabindex="0"'}><span class="card">${pic(img,t+(l?" – "+l:""),false,!lazy)}${play}</span><span class="cap"><span class="t">${esc(t)}</span>${l?`<span class="l">${esc(l)}</span>`:""}</span></a>`);
@@ -365,10 +419,10 @@ document.addEventListener("click",e=>{if(!menu.contains(e.target)&&!btn.contains
 const WORK=["documentary","music-video","short-film","content-creation"],subnav=document.getElementById("subnav");
 function route(){
   const h0=location.hash.slice(1),h=h0==="work"?WORK[0]:h0==="corporate"?"content-creation":h0,p=P[h],ab=h==="about"||h==="contact",wasHidden=homeView.hidden,isWork=WORK.includes(h);
-  pageView.classList.toggle("work",isWork);
+  pageView.classList.toggle("work",isWork);pageView.classList.toggle("films",h==="short-film");
   subnav.querySelectorAll("a").forEach(x=>{if(x.getAttribute("href")==="#"+h)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")});
   homeView.hidden=!!p||ab;document.querySelector("footer").hidden=!homeView.hidden;pageView.hidden=!p;aboutView.hidden=h!=="about";contactView.hidden=h!=="contact";
-  if(p){document.getElementById("pageTitle").textContent=p[0];document.getElementById("stack").innerHTML=p[1].map(([id,t,l],i)=>{const m=HOME[id],lazy=i>1;return m?card(id,m[0],m[1],null,lazy):card(id,t,l||"",null,lazy)}).join("");}
+  if(p){document.getElementById("pageTitle").textContent=p[0];document.getElementById("stack").innerHTML=p[1].map(([id,t,l],i)=>{const m=HOME[id],lazy=i>1;const c=m?card(id,m[0],m[1],null,lazy):card(id,t,l||"",null,lazy),w=document.querySelector(`[data-film="${id}"]`);return w?`<div class="won">${c}${w.outerHTML.replace(" data-film="," data-of=")}</div>`:c}).join("");}
   menu.querySelectorAll("a").forEach(x=>{if(x.getAttribute("href")===(isWork?"#work":p||ab?"#"+h:"#home"))x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")});
   setMenu(false);
   if(h==="home"||h0==="work"||p||ab)scrollTo({top:0,behavior:"instant"});
