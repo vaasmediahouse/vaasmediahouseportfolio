@@ -51,20 +51,21 @@ h1,h2,h3{margin:0;line-height:1.05}
 :root{--lw:clamp(120px,14vw,170px)}
 .logo img{width:100%;height:auto}
 
-#menuBtn{position:fixed;top:30px;right:32px;z-index:30;width:58px;height:58px;border-radius:50%;border:0;background:#1a1a1a;color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .3s}
+#menuBtn{position:fixed;top:30px;left:32px;z-index:30;width:58px;height:58px;border-radius:50%;border:0;background:#1a1a1a;color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .3s}
 #menuBtn:hover{background:#262626}
 #menuBtn[aria-expanded=true]{background:#555}
 #menuBtn svg{width:22px;height:22px}
 #menuBtn .x{display:none}
 #menuBtn[aria-expanded=true] .x{display:block}
 #menuBtn[aria-expanded=true] .bars{display:none}
-/* languages, top left, level with the menu button: BR = Portuguese (Brazil), lang code pt */
-#lang{position:absolute;top:30px;left:22px;z-index:10;height:58px;display:flex;align-items:center}
+/* languages, top right, level with the menu button: BR = Portuguese (Brazil), lang code pt */
+#lang{position:absolute;top:30px;right:22px;z-index:10;height:58px;display:flex;align-items:center}
 #lang button{border:0;background:none;cursor:pointer;padding:12px 10px;font:400 13px/1 var(--text);letter-spacing:.1em;color:#8a8a8a;transition:color .3s}
 #lang button:hover,#lang button[aria-pressed=true]{color:#fff}
-@media(max-width:700px){#lang{left:12px}#lang button{padding:14px 8px;font-size:12.5px;letter-spacing:.06em}}
-@media(max-width:350px){#lang{left:8px}#lang button{padding-inline:5px}}
-#menu{position:fixed;top:0;right:0;bottom:0;z-index:20;width:min(340px,100vw);display:flex;flex-direction:column;padding:118px 36px 30px;background:linear-gradient(160deg,#262626,#121212);box-shadow:-20px 0 60px rgb(0 0 0/.55);overflow-y:auto;visibility:hidden;transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.7,.2,1),visibility .4s}
+@media(max-width:700px){#lang{right:12px}#lang button{padding:14px 8px;font-size:12.5px;letter-spacing:.06em}}
+@media(max-width:500px){#menuBtn[aria-expanded=true]~#lang{visibility:hidden}} /* the open menu would cover half of it */
+@media(max-width:350px){#lang{right:4px}#lang button{padding-inline:5px}}
+#menu{position:fixed;top:0;left:0;bottom:0;z-index:20;width:min(340px,100vw);display:flex;flex-direction:column;padding:118px 36px 30px;background:linear-gradient(160deg,#262626,#121212);box-shadow:20px 0 60px rgb(0 0 0/.55);overflow-y:auto;visibility:hidden;transform:translateX(-100%);transition:transform .4s cubic-bezier(.2,.7,.2,1),visibility .4s}
 #menu.open{visibility:visible;transform:none}
 #menu a{display:block;font:800 21px/1.15 var(--logo);text-transform:uppercase;padding:9px 0;color:#fff}
 #menu a:hover,#menu a[aria-current=page]{color:#bdbdbd}
@@ -78,7 +79,7 @@ h1,h2,h3{margin:0;line-height:1.05}
 .car{position:relative}
 .track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:max(16px,calc(50% - var(--cw)/2))}
 .track::-webkit-scrollbar{display:none}
-@media(max-width:700px){:root{--cw:84vw}#menuBtn{right:20px}.hero{--scap:84vw}}
+@media(max-width:700px){:root{--cw:84vw}#menuBtn{left:20px}.hero{--scap:84vw}}
 
 /* home page is one screen: logo on top, the carousel fills the rest (16px gap at the bottom, like the gap between slides) */
 .hero{--hh:max(220px,calc(100svh - 75px - var(--lw)*.2745 - var(--extra)));--sw:min(calc(var(--hh)*16/9),var(--scap,90vw));position:relative;height:var(--hh)}
@@ -144,13 +145,14 @@ h1,h2,h3{margin:0;line-height:1.05}
 @media(min-width:761px){.page.work .stack{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:0;row-gap:clamp(32px,3.5vw,48px)}}
 @media(max-width:700px){.page.work .subnav{gap:6px 22px}.subnav a{font-size:13.5px}}
 
-footer{text-align:center;font:400 10.5px/1.65 var(--text);text-transform:uppercase;letter-spacing:.1em;color:#bdbdbd;padding:clamp(48px,6vw,80px) 16px 40px}
-.social{display:flex;justify-content:center;gap:12px;margin-bottom:18px}
-.social a{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;color:#bdbdbd;transition:color .3s}
+/* the same small footer on every page: icons, then two centred lines. On Home a copy (made by the script) sits inside the one-screen layout (.homebar) */
+footer,.homebar{text-align:center;font:400 10.5px/1.65 var(--text);text-transform:uppercase;letter-spacing:.1em;color:#bdbdbd}
+.social{display:flex;justify-content:center;gap:4px;margin-bottom:2px}
+.social a{display:grid;place-items:center;width:42px;height:38px;color:#bdbdbd;transition:color .3s}
 .social a:hover{color:#fff}
-footer>a{transition:color .3s}
-footer>a:hover{color:#fff}
-.social svg{width:21px;height:21px}
+.social svg{width:20px;height:20px}
+footer{padding:clamp(48px,6vw,80px) 16px 32px}
+footer span.ln,.homebar span.ln{display:block}
 :focus-visible{outline:2px solid #fff;outline-offset:3px}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card img,#menu{transition:none}}
@@ -188,10 +190,9 @@ footer>a:hover{color:#fff}
 @media(max-width:760px){.about .bio,.about h1,.about h3,.about p{text-align:center}}
 @media(max-width:700px){.page.work .subnav{display:grid;grid-template-columns:auto auto;justify-content:center;justify-items:center;gap:6px 26px}}
 
-/* home: two small footers, bottom left and bottom right */
-.homebar{display:flex;justify-content:space-between;align-items:center;gap:16px;height:44px;padding-inline:32px;font:400 10.5px/1.65 var(--text);text-transform:uppercase;letter-spacing:.1em;color:#bdbdbd}
-.hero{--extra:44px}
-@media(max-width:700px){#home-view{padding-bottom:0}.hero,.homebar{margin-top:auto}.homebar{padding-inline:20px}}
+.homebar{display:grid;align-content:center;height:92px}
+.hero{--extra:92px}
+@media(max-width:700px){#home-view{padding-bottom:0}.hero,.homebar{margin-top:auto}}
 /* About Me: laurels */
 .about .awards{grid-column:1/-1;margin-top:clamp(8px,2vw,24px);text-align:center}
 .sum{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:28px clamp(28px,5vw,64px)}
@@ -251,7 +252,7 @@ footer>a:hover{color:#fff}
     <a href="#short-film">Short Film</a>
     <a href="#content-creation">Content Creation</a>
   </nav>
-  <div class="homebar"><span><span id="hyear">2027</span> Vaas Media House</span><span>Toronto, Canada</span></div>
+  <div class="homebar"></div>
 </main>
 
 <main id="contact-view" class="page contact" hidden>
@@ -325,15 +326,13 @@ footer>a:hover{color:#fff}
     <a href="https://www.instagram.com/vaasmediahouse/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r=".6" fill="currentColor"/></svg></a>
     <a href="https://wa.me/14379736923" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z"/></svg></a>
   </nav>
-  © <span id="year">2026</span> Vaas Media House. All Rights Reserved.<br>
-  <a href="mailto:info@vaasmediahouse.com">info@vaasmediahouse.com</a><br>
-  <a href="https://wa.me/14379736923" target="_blank" rel="noopener" aria-label="WhatsApp +1 437 973 6923">+1 437 973 6923</a><br>
-  Toronto, ON, Canada
+  <span class="ln">© <span class="yr">2027</span> Vaas Media House</span>
+  <span class="ln">Toronto, Canada</span>
 </footer>
 
 <script>
 {
-document.getElementById("year").textContent=new Date().getFullYear();document.getElementById("hyear").textContent=Math.max(2027,new Date().getFullYear());
+document.querySelector(".homebar").innerHTML=document.querySelector("footer").innerHTML;document.querySelectorAll(".yr").forEach(y=>y.textContent=Math.max(2027,new Date().getFullYear()));
 // Languages: English is the text in the page itself; TR holds [French (Canada), Portuguese (Brazil)] for each English text.
 // Film titles, festival names and people's names stay as they are. Text with no entry here stays in English.
 const TR={
@@ -343,7 +342,6 @@ const TR={
 "Contact":["Contact","Contato"],
 "Projects":["Projets","Projetos"],
 "Toronto, Canada":["Toronto, Canada","Toronto, Canadá"],
-"Toronto, ON, Canada":["Toronto, ON, Canada","Toronto, ON, Canadá"],
 "Documentary":["Documentaire","Documentário"],
 "Music Video":["Vidéoclip","Videoclipe"],
 "Short Film":["Court métrage","Curta-metragem"],
@@ -357,7 +355,6 @@ const TR={
 "Sending…":["Envoi en cours…","Enviando…"],
 "Thank you! Your message was sent.":["Merci! Votre message a été envoyé.","Obrigado! Sua mensagem foi enviada."],
 "Sorry, your message couldn't be sent. Please try again in a moment, or write to info@vaasmediahouse.com.":["Désolé, votre message n’a pas pu être envoyé. Veuillez réessayer dans un instant ou écrire à info@vaasmediahouse.com.","Desculpe, não foi possível enviar sua mensagem. Tente novamente em instantes ou escreva para info@vaasmediahouse.com."],
-"Vaas Media House. All Rights Reserved.":["Vaas Media House. Tous droits réservés.","Vaas Media House. Todos os direitos reservados."],
 "Producer | Director | Cinematographer":["Producteur | Réalisateur | Directeur photo","Produtor | Diretor | Diretor de fotografia"],
 "Emanuel Vasconcelos is a Toronto-based documentary producer, director and cinematographer. His work spans documentaries, short films, music videos, and branded content, with productions filmed across Canada, the United States, and Brazil. His projects have earned recognition at prestigious international film festivals worldwide. His films have screened at international festivals from Porto and London to New York, Los Angeles, Toronto, Vancouver, New Delhi and Tokyo, and his YouTube productions have surpassed 280 million views.":["Établi à Toronto, Emanuel Vasconcelos est producteur, réalisateur et directeur photo de documentaires. Son travail couvre le documentaire, le court métrage, le vidéoclip et le contenu de marque, avec des productions tournées au Canada, aux États-Unis et au Brésil. Ses projets ont été salués dans de prestigieux festivals de films à travers le monde. Ses films ont été présentés dans des festivals internationaux, de Porto et Londres à New York, Los Angeles, Toronto, Vancouver, New Delhi et Tokyo, et ses productions YouTube cumulent plus de 280 millions de vues.","Emanuel Vasconcelos é produtor, diretor e diretor de fotografia de documentários, radicado em Toronto. Seu trabalho abrange documentários, curtas-metragens, videoclipes e conteúdo de marca, com produções filmadas no Canadá, nos Estados Unidos e no Brasil. Seus projetos foram reconhecidos em prestigiados festivais internacionais de cinema ao redor do mundo. Seus filmes foram exibidos em festivais internacionais, do Porto e de Londres a Nova York, Los Angeles, Toronto, Vancouver, Nova Délhi e Tóquio, e suas produções no YouTube já ultrapassaram 280 milhões de visualizações."],
 "Originally from São Paulo, Brazil, Emanuel studied Cinematography and Executive Production at the Academia Internacional de Cinema (AIC). After moving to Canada, he further developed his storytelling skills through advanced film and television programs at Centennial College and Humber College, focusing on producing, writing, and story development.":["Originaire de São Paulo, au Brésil, Emanuel a étudié la direction photo et la production exécutive à l’Academia Internacional de Cinema (AIC). Après son arrivée au Canada, il a perfectionné son sens du récit dans des programmes avancés de cinéma et de télévision au Centennial College et au Humber College, axés sur la production, la scénarisation et le développement narratif.","Natural de São Paulo, Emanuel estudou Direção de Fotografia e Produção Executiva na Academia Internacional de Cinema (AIC). Depois de se mudar para o Canadá, aprimorou sua narrativa em programas avançados de cinema e televisão no Centennial College e no Humber College, com foco em produção, roteiro e desenvolvimento de histórias."],
